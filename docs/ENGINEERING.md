@@ -32,6 +32,7 @@
 | A replayed receipt equals the original | `jsonb` reordered its keys | Column changed to `json` |
 | Separate draws fracture Lantern | They only lower its average | Tidal shows the fracture: 31/81 in world M |
 | Enumeration test finishes for all sizes | Three-beat underwater cases exploded | Plain enumeration limited to sizes it can finish |
+| Image passes the security scan | Trivy halted it: critical CVE-2026-137199 in the npm bundled with the base image | npm removed from the runtime image; the service never used it |
 
 ## AI assistance
 

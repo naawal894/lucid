@@ -1,0 +1,32 @@
+# Public demonstration on Render's free plan: one API and one worker together.
+# The assessed two-replica deployment is compose.yaml.
+services:
+  - type: web
+    name: lucid-theatre
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerCommand: node dist/single.js
+    healthCheckPath: /ready
+    envVars:
+      - { key: DATABASE_URL, fromDatabase: { name: lucid-db, property: connectionString } }
+      - { key: REDIS_URL, fromService: { type: keyvalue, name: lucid-cache, property: connectionString } }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: KEEPER_PASSWORD, generateValue: true }
+      - { key: IRIS_PASSWORD, generateValue: true }
+      - { key: ECHO_PASSWORD, generateValue: true }
+      - { key: SECURE_COOKIES, value: "yes" }
+      - { key: DB_POOL, value: "6" }
+  - type: keyvalue
+    name: lucid-cache
+    plan: free
+    region: singapore
+    maxmemoryPolicy: noeviction
+    ipAllowList: []
+databases:
+  - name: lucid-db
+    plan: free
+    region: singapore
+    databaseName: lucid
+    user: lucid
+    ipAllowList: []

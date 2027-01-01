@@ -1,4 +1,5 @@
 import { configureStore, createSlice } from "@reduxjs/toolkit";
+import { newest } from "./progress";
 
 const session = createSlice({
   name: "session",
@@ -39,7 +40,7 @@ const theatre = createSlice({
     }),
     projected: (s, { payload }) => {
       if (payload.view.dive !== s.dive) return;
-      s.view = payload.view;
+      s.view = newest(s.view, payload.view);
       s.link = payload.link ?? "live";
     },
     link: (s, { payload }) => {

@@ -488,6 +488,74 @@ test("history: an earlier guide view stays frozen during play and after publicat
   assert.deepEqual(await call(`${at(id)}?beat=1`, tk.iris), one);
   assert.equal((await call(at(id), tk.iris)).world, "D");
 });
+test("replay: three clients survive reordered and repeated events", async () => {
+  const { newest } = await import("../web/progress.js");
+  const { random } = require("../dist/domain/generate");
+  const id = name("threefold");
+  const roles = ["keeper", "iris", "echo"];
+  const seen = { keeper: [], iris: [], echo: [] };
+  const stop = new AbortController();
+  const listen = async (role, where) => {
+    const r = await fetch(`${at(id, where)}/feed`, {
+      headers: { Authorization: `Bearer ${tk[role]}` },
+      signal: stop.signal,
+    });
+    let text = "";
+    for await (const part of r.body.pipeThrough(new TextDecoderStream())) {
+      text += part;
+      let end;
+      while ((end = text.indexOf("\n\n")) >= 0) {
+        const data = /^data: (.*)$/m.exec(text.slice(0, end));
+        if (data && data[1] !== "{}") seen[role].push(JSON.parse(data[1]));
+        text = text.slice(end + 2);
+      }
+    }
+  };
+  const streams = roles.map((r, i) =>
+    listen(r, i % 2 ? stack.east : stack.west).catch(() => {}),
+  );
+  const caught = (role, fn) => until(() => seen[role].some(fn));
+  await open(id);
+  await caught("iris", (v) => v.beat === 1);
+  const frozen = await call(`${at(id)}?beat=1`, tk.iris);
+  for (const [i, [a, b]] of [
+    [0, 0],
+    [1, 0],
+    [0, 1],
+  ].entries()) {
+    await pick(id, "iris", i + 1, a);
+    await caught("iris", (v) => v.beat === i + 1 && v.status === "sealed");
+    await pick(id, "echo", i + 1, b);
+    if (i < 2)
+      for (const r of ["iris", "echo"])
+        await caught(r, (v) => v.beat === i + 2);
+    assert.deepEqual(await call(`${at(id)}?beat=1`, tk.iris), frozen);
+  }
+  await publish(id);
+  for (const r of roles) await caught(r, (v) => v.phase === "Published");
+  stop.abort();
+  await Promise.all(streams);
+  const report = {
+    seed: 42,
+    orders: 50,
+    events: {},
+    frozenViewUnchanged: true,
+  };
+  const next = random(42);
+  for (const r of roles) {
+    const fresh = await call(at(id), tk[r]);
+    report.events[r] = seen[r].length;
+    for (let n = 0; n < 50; n++) {
+      const shuffled = [...seen[r], ...seen[r]]
+        .map((v) => [next(), v])
+        .sort((x, y) => x[0] - y[0])
+        .map((x) => x[1]);
+      assert.deepEqual(shuffled.reduce(newest, null), fresh);
+    }
+  }
+  assert.deepEqual(await call(`${at(id)}?beat=1`, tk.iris), frozen);
+  save("three-client-replay", report);
+});
 test("sessions: sign-out on one replica is refused by the other", async () => {
   const r = await raw(`${stack.east}/login`, null, {
     name: "iris",

@@ -1,0 +1,39 @@
+name: Promotion and restore drills
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      registry: { image: "registry:2", ports: ["5000:5000"] }
+    env: { RELEASE_DIR: /tmp/release }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build once and take the immutable digest
+        run: |
+          docker build -t localhost:5000/lucid:drill . && docker push localhost:5000/lucid:drill
+          echo "IMAGE=$(docker inspect --format='{{index .RepoDigests 0}}' localhost:5000/lucid:drill)" >> "$GITHUB_ENV"
+          mkdir -p "$RELEASE_DIR"
+          node scripts/setup.cjs && { cat .env; printf 'EDGE_PORT=8081\nTRACES_PORT=16687\nPROMETHEUS_PORT=9091\nGRAFANA_PORT=3101\n'; } > "$RELEASE_DIR/staging.env" && rm .env
+          node scripts/setup.cjs && { cat .env; printf 'EDGE_PORT=8082\nTRACES_PORT=16688\nPROMETHEUS_PORT=9092\nGRAFANA_PORT=3102\n'; } > "$RELEASE_DIR/examination.env" && rm .env
+      - name: Examination refuses a digest that has not passed staging
+        run: if bash ops/release.sh examination; then exit 1; fi
+      - name: Promote to staging
+        run: bash ops/release.sh staging
+      - name: Restore staging from pg_dump
+        run: node --env-file="$RELEASE_DIR/staging.env" scripts/restore-drill.cjs
+        env: { PROJECT: lucid-staging, ENV_FILE: /tmp/release/staging.env, BASE_URL: "http://127.0.0.1:8081" }
+      - name: Promote the same digest to examination
+        run: bash ops/release.sh examination
+      - run: |
+          node -e 'const f=require("fs"),r=s=>f.readFileSync("/tmp/release/"+s+".active","utf8");f.writeFileSync("evidence/promotion-drill.json",JSON.stringify({staging:r("staging"),examination:r("examination"),sameDigest:r("staging")===r("examination"),runner:"GitHub-hosted, isolated"},null,1)+"\n")'
+          cat evidence/promotion-drill.json
+      - uses: actions/upload-artifact@v4
+        with: { name: drills, path: "evidence/restore-drill.json\nevidence/promotion-drill.json" }
+      - if: failure()
+        run: docker compose -p lucid-staging --env-file "$RELEASE_DIR/staging.env" logs --tail 40

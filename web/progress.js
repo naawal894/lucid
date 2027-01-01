@@ -1,7 +1,7 @@
 const PHASES = ["Asleep", "Dreaming", "Awake", "Published"];
 /** Orders two views of one dive using only facts the viewer may know. */
 export function progress(view) {
-  if (view.version !== undefined) return view.version;
+  if (view.role === "keeper") return view.version;
   return (
     PHASES.indexOf(view.phase) * 100 +
     (view.beat ?? 0) * 2 +

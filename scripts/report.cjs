@@ -49,7 +49,7 @@ const html = `<!doctype html><meta charset="utf-8"><title>Lucid report</title><s
 <h2>What was asked, and the answers</h2>
 <p>Two guides protect a memory. Iris sees light, Echo hears sound, and neither knows what the other knows. The council asked three questions.</p>
 <h3>Did the demonstration work because the software knew the street?</h3>
-<p>The starter did leak. Guides could see the journal version, which goes up when the partner submits. The new system does not. In ${P.eligiblePairs} pairs of runs where a guide should see the same thing, pages, responses, live events and stored data were the same at all ${P.comparisons} decision points compared. When a cue really differed, the test noticed.</p>
+<p>The starter did leak. Guides could see the journal version, which goes up when the partner submits. The new system does not. In ${P.eligiblePairs} pairs of runs where a guide should see the same thing, responses, refusals, receipts and live events were the same at all ${P.comparisons} decision points compared. One pair was also compared in real Chrome, including the page and its stored data. When a cue really differed, both tests noticed.</p>
 <h3>Is drawing instructions from a hat better than one fixed pair?</h3>
 <p>Yes. In Lantern Canal with a silent line, the best single pair guarantees 3. A shared draw of four pairs guarantees 15/2. The smallest example has two worlds with weights 1 and 1: one pair guarantees ${X.pureFloor}, the draw guarantees ${X.lottery}. Both guides must share one draw. If each draws alone on Tidal, world M fractures with probability 31/81.</p>
 <h3>Which way should the line run?</h3>

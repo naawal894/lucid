@@ -1,0 +1,51 @@
+{
+ "ranAt": "2027-01-01T10:55:28.461Z",
+ "pass": true,
+ "checks": [
+  {
+   "name": "Prometheus scrapes two replicas and two workers",
+   "pass": true,
+   "seconds": 0,
+   "detail": [
+    "east:3000",
+    "loom-1:3001",
+    "loom-2:3001",
+    "west:3000"
+   ]
+  },
+  {
+   "name": "Grafana serves the provisioned dashboard",
+   "pass": true,
+   "seconds": 0,
+   "detail": "Lucid operations, 10 panels"
+  },
+  {
+   "name": "Traces arrive from the API and the workers",
+   "pass": true,
+   "seconds": 5,
+   "detail": [
+    "jaeger-all-in-one",
+    "lucid-api",
+    "lucid-worker"
+   ]
+  },
+  {
+   "name": "Stopping east fires LucidInstanceDown",
+   "pass": true,
+   "seconds": 11,
+   "detail": "east:3000"
+  },
+  {
+   "name": "The theatre still answers through west",
+   "pass": true,
+   "seconds": 2,
+   "detail": "5904772a42f8"
+  },
+  {
+   "name": "The alert clears after recovery",
+   "pass": true,
+   "seconds": 7,
+   "detail": "no alert firing"
+  }
+ ]
+}

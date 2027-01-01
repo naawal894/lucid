@@ -45,7 +45,7 @@ Claude Code (Claude Opus 5.6) read the paper and the starter and wrote this impl
 
 ## Board
 
-Definition of done: acceptance check automated, suites green, documented. These items were written up after the work, not tracked live.
+Definition of done: acceptance check automated, suites green, documented. The live board is https://github.com/users/naawal894/projects/1. Its items were written up after the work, not tracked live.
 
 | Item | Acceptance | Depends on | State |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Definition of done: acceptance check automated, suites green, documented. These 
 | Resident appeals a tile | Appeal test | archive | Done |
 | Engineer survives lost parts | Workload, broken run | workers | Done |
 | Release halts on a wrong score | Release drill | gate | Done |
-| Stack runs in Docker | `docker compose up` and gate pass | Dockerfile | Written, not run |
-| Pipeline publishes an image | Green GitHub Actions run | repository | Written, not run |
-| Monitoring sees a stopped replica | Monitoring drill passes | Docker stack | Written, not run |
+| Stack runs in Docker | `docker compose up` and gate pass | Dockerfile | Done, on GitHub Actions |
+| Pipeline publishes an image | Green GitHub Actions run on main | repository | See the Actions page for the current state |
+| Monitoring sees a stopped replica | Monitoring drill passes | Docker stack | Done, `evidence/monitoring-drill.json` |
 | A reader explains a lost message, twice | `docs/READER-TEST.md` filled in | interface | To do by the student |

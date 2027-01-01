@@ -34,6 +34,7 @@
 | Enumeration test finishes for all sizes | Three-beat underwater cases exploded | Plain enumeration limited to sizes it can finish |
 | Image passes the security scan | Trivy halted it: critical CVE-2026-137199 in the npm bundled with the base image | npm removed from the runtime image; the service never used it |
 | Prometheus reads all four instances | It rejected both workers: no content type on their metrics | Header added; the integration test now checks it |
+| Newest view wins on every screen | The replay test showed a guide's published view sorted before the last beat | Guide views are ordered by phase, then beat; replay test added |
 
 ## AI assistance
 

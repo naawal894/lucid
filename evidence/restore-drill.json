@@ -1,0 +1,8 @@
+{
+ "ranAt": "2027-01-01T11:07:50.467Z",
+ "method": "pg_dump -Fc, both volumes deleted, pg_restore, empty Redis",
+ "dumpBytes": 33227,
+ "dive": "keepsake-1798801640941",
+ "score": 7,
+ "identical": true
+}

@@ -1,0 +1,6 @@
+{
+ "staging": "localhost:5000/lucid@sha256:b9c8e8b4fbb0910073cb2abf9aec987a9a84b1ad65af0ca022f0442e40396f52",
+ "examination": "localhost:5000/lucid@sha256:b9c8e8b4fbb0910073cb2abf9aec987a9a84b1ad65af0ca022f0442e40396f52",
+ "sameDigest": true,
+ "runner": "GitHub-hosted, isolated"
+}

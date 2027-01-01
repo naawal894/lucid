@@ -66,6 +66,17 @@ const views = async (id) => {
     dump,
   );
   compose(["up", "-d", "--no-build", "--wait", "--wait-timeout", "150"]);
+  // The restart closed this process's pooled connections; wait for a fresh one.
+  for (let i = 0; i < 60; i++) {
+    if (
+      await call(`${base}/ready`).then(
+        () => true,
+        () => false,
+      )
+    )
+      break;
+    await new Promise((r) => setTimeout(r, 500));
+  }
   const after = await views(id);
   const report = {
     ranAt: new Date().toISOString(),

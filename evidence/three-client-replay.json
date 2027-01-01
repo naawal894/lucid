@@ -1,0 +1,10 @@
+{
+ "seed": 42,
+ "orders": 50,
+ "events": {
+  "keeper": 8,
+  "iris": 8,
+  "echo": 4
+ },
+ "frozenViewUnchanged": true
+}

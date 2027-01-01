@@ -48,10 +48,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: npm ci
       - run: node scripts/setup.cjs && docker build -t lucid:local .
       - run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.1 image --exit-code 1 --severity CRITICAL --ignore-unfixed lucid:local
       - run: docker compose up --no-build -d --wait
       - run: node --env-file=.env scripts/gate.cjs
+      - name: Monitoring drill (Prometheus, Grafana, traces, alert)
+        run: node --env-file=.env scripts/monitoring-drill.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: monitoring, path: evidence/monitoring-drill.json }
       - if: always()
         run: docker compose logs --tail 80 && docker compose down -v
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

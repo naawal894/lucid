@@ -55,4 +55,5 @@ Definition of done: acceptance check automated, suites green, documented. These 
 | Release halts on a wrong score | Release drill | gate | Done |
 | Stack runs in Docker | `docker compose up` and gate pass | Dockerfile | Written, not run |
 | Pipeline publishes an image | Green GitHub Actions run | repository | Written, not run |
-| A reader explains a lost message, twice | Notes from both attempts | interface | To do by the student |
+| Monitoring sees a stopped replica | Monitoring drill passes | Docker stack | Written, not run |
+| A reader explains a lost message, twice | `docs/READER-TEST.md` filled in | interface | To do by the student |

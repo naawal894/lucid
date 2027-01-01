@@ -201,8 +201,11 @@ async function main() {
   createServer((req, res) => {
     void (async () => {
       try {
-        if (req.url === "/metrics") await measure();
-        else await db.query("SELECT 1");
+        // Prometheus 3 refuses a scrape without a content type.
+        if (req.url === "/metrics") {
+          await measure();
+          res.setHeader("Content-Type", register.contentType);
+        } else await db.query("SELECT 1");
         res.end(req.url === "/metrics" ? await register.metrics() : "ok");
       } catch {
         res.writeHead(503).end();

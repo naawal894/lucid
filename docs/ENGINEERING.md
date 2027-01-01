@@ -33,6 +33,7 @@
 | Separate draws fracture Lantern | They only lower its average | Tidal shows the fracture: 31/81 in world M |
 | Enumeration test finishes for all sizes | Three-beat underwater cases exploded | Plain enumeration limited to sizes it can finish |
 | Image passes the security scan | Trivy halted it: critical CVE-2026-137199 in the npm bundled with the base image | npm removed from the runtime image; the service never used it |
+| Prometheus reads all four instances | It rejected both workers: no content type on their metrics | Header added; the integration test now checks it |
 
 ## AI assistance
 

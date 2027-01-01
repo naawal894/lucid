@@ -787,7 +787,9 @@ test("telemetry: traces join API, relay and consumer without private fields", as
       k,
     );
   save("trace-example", whole);
-  const m = await (await fetch(`${stack.workers[0]}/metrics`)).text();
+  const scrape = await fetch(`${stack.workers[0]}/metrics`);
+  assert.match(scrape.headers.get("content-type") ?? "", /^text\/plain/);
+  const m = await scrape.text();
   for (const k of [
     "lucid_outbox_backlog",
     "lucid_stalled_pairs",

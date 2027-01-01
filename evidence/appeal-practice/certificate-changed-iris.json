@@ -1,0 +1,58 @@
+{
+ "format": "lucid-certificate/1",
+ "revision": "68a16fb542edb63cb85c955c5b134d1ed64591b5c8c2b21c0c7efbc9aa10458a",
+ "title": "Practice appeal",
+ "mode": "iris",
+ "underwater": false,
+ "weights": [
+  2,
+  5
+ ],
+ "cases": [
+  {
+   "id": "A",
+   "world": "A",
+   "link": "clear"
+  },
+  {
+   "id": "B",
+   "world": "B",
+   "link": "clear"
+  }
+ ],
+ "entries": [
+  {
+   "tickets": 1,
+   "probability": "1",
+   "scores": [
+    7,
+    7
+   ],
+   "table": {
+    "iris/0//_": 0,
+    "echo/1//_": 0,
+    "iris/01/0/_": 1,
+    "echo/10/0/0": 0
+   }
+  }
+ ],
+ "totalTickets": 1,
+ "expected": {
+  "A": "7",
+  "B": "7"
+ },
+ "value": "7",
+ "worldDistribution": {
+  "A": "1",
+  "B": "0"
+ },
+ "upperBound": "7",
+ "tight": [
+  "A",
+  "B"
+ ],
+ "coverage": {
+  "safeVectors": 4,
+  "method": "layered exact search; the checker repeats an independent search"
+ }
+}

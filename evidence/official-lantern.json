@@ -1,0 +1,65 @@
+{
+ "draw": {
+  "entry": 0,
+  "source": "TEST MODE: recorded index",
+  "ticket": 0,
+  "interval": {
+   "to": 1,
+   "from": 0
+  },
+  "certificate": "baf890575db5321cc7ad16df65eaca294425d18a5c558524cc0cfb72fdf599a7",
+  "totalTickets": 4,
+  "worldBoundBeforeDraw": "a99d77b74d5ac9484e73219f703d8d67e6eb2287026d27f8ca63723b32b0e040"
+ },
+ "allocation": [
+  {
+   "entry": 0,
+   "from": 0,
+   "to": 1
+  },
+  {
+   "entry": 1,
+   "from": 1,
+   "to": 2
+  },
+  {
+   "entry": 2,
+   "from": 2,
+   "to": 3
+  },
+  {
+   "entry": 3,
+   "from": 3,
+   "to": 4
+  }
+ ],
+ "expected": "15/2",
+ "guarantee": "15/2",
+ "realisedScores": [
+  {
+   "score": 3,
+   "tickets": 1,
+   "probability": "1/4"
+  },
+  {
+   "score": 9,
+   "tickets": 3,
+   "probability": "3/4"
+  }
+ ],
+ "realised": 9,
+ "histories": [
+  {
+   "iris": "iris/0//_",
+   "echo": "echo/0//_"
+  },
+  {
+   "iris": "iris/00/0/_",
+   "echo": "echo/00/0/_"
+  },
+  {
+   "iris": "iris/000/00/_",
+   "echo": "echo/000/00/_"
+  }
+ ]
+}

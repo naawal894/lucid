@@ -1,0 +1,41 @@
+{
+  "world": "B",
+  "histories": [
+    [
+      "iris/0//_",
+      "echo/1//_"
+    ],
+    [
+      "iris/01/1/_",
+      "echo/10/0/_"
+    ]
+  ],
+  "rows": [
+    {
+      "beat": 1,
+      "iris": 1,
+      "echo": 0,
+      "position": 2,
+      "tile": "-",
+      "points": 0,
+      "accumulated": 0,
+      "fractured": false,
+      "reason": null
+    },
+    {
+      "beat": 2,
+      "iris": 0,
+      "echo": 1,
+      "position": 1,
+      "tile": "-",
+      "points": 0,
+      "accumulated": 0,
+      "fractured": true,
+      "reason": "Beats 1 and 2: two consecutive minus results"
+    }
+  ],
+  "accumulated": 0,
+  "fractured": true,
+  "reason": "Beats 1 and 2: two consecutive minus results",
+  "final": null
+}

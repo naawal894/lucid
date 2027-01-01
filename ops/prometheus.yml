@@ -1,6 +1,7 @@
-global:
-  scrape_interval: 5s
+global: { scrape_interval: 5s, evaluation_interval: 5s }
+rule_files: [alerts.yml]
 scrape_configs:
-  - job_name: lucid
-    static_configs:
-      - targets: ['east:3000', 'west:3000']
+  - job_name: lucid-api
+    static_configs: [{ targets: ["east:3000", "west:3000"] }]
+  - job_name: lucid-worker
+    static_configs: [{ targets: ["loom-1:3001", "loom-2:3001"] }]

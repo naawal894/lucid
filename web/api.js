@@ -83,7 +83,9 @@ export function follow(dive, onView, onLink) {
         }
         if (!res.ok) throw new ApiError(res.status, "Stream refused");
         onLink("live");
-        const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+        const reader = res.body
+          .pipeThrough(new TextDecoderStream())
+          .getReader();
         let text = "";
         for (;;) {
           const { value, done } = await reader.read();

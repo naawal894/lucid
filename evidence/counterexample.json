@@ -1,0 +1,114 @@
+{
+ "tries": 26,
+ "atlas": {
+  "title": "Smallest lottery advantage",
+  "weights": [
+   1,
+   1
+  ],
+  "sendAfter": 1,
+  "worlds": [
+   {
+    "id": "A",
+    "place": "Street A",
+    "iris": "01",
+    "echo": "01",
+    "link": "clear",
+    "tiles": [
+     "++--",
+     "+-++"
+    ]
+   },
+   {
+    "id": "B",
+    "place": "Street B",
+    "iris": "01",
+    "echo": "10",
+    "link": "clear",
+    "tiles": [
+     "-XX+",
+     "X++-"
+    ]
+   }
+  ]
+ },
+ "pureFloor": 1,
+ "lottery": "3/2",
+ "minimality": "An atlas needs two worlds and two beats of weight at least one, so two worlds with weight sum two is the smallest legal case. Nothing smaller exists to exclude.",
+ "certificate": {
+  "format": "lucid-certificate/1",
+  "revision": "0db098bc9bd78cd32b143f943bcae26b825b46e5397a77699d55b13812bb6837",
+  "title": "Smallest lottery advantage",
+  "mode": "silent",
+  "underwater": false,
+  "weights": [
+   1,
+   1
+  ],
+  "cases": [
+   {
+    "id": "A",
+    "world": "A",
+    "link": "clear"
+   },
+   {
+    "id": "B",
+    "world": "B",
+    "link": "clear"
+   }
+  ],
+  "entries": [
+   {
+    "tickets": 1,
+    "probability": "1/2",
+    "scores": [
+     2,
+     1
+    ],
+    "table": {
+     "iris/0//_": 0,
+     "echo/0//_": 0,
+     "echo/1//_": 0,
+     "iris/01/0/_": 1,
+     "echo/01/0/_": 0,
+     "echo/10/0/_": 0
+    }
+   },
+   {
+    "tickets": 1,
+    "probability": "1/2",
+    "scores": [
+     1,
+     2
+    ],
+    "table": {
+     "iris/0//_": 1,
+     "echo/0//_": 0,
+     "echo/1//_": 1,
+     "iris/01/1/_": 1,
+     "echo/01/0/_": 0,
+     "echo/10/1/_": 0
+    }
+   }
+  ],
+  "totalTickets": 2,
+  "expected": {
+   "A": "3/2",
+   "B": "3/2"
+  },
+  "value": "3/2",
+  "worldDistribution": {
+   "A": "1/2",
+   "B": "1/2"
+  },
+  "upperBound": "3/2",
+  "tight": [
+   "A",
+   "B"
+  ],
+  "coverage": {
+   "safeVectors": 3,
+   "method": "layered exact search; the checker repeats an independent search"
+  }
+ }
+}

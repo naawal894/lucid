@@ -23,8 +23,7 @@ export function generate(
   const next = random(seed);
   const int = (n: number) => Math.floor(next() * n);
   const bits = () => Array.from({ length: beats }, () => int(2)).join("");
-  const tile = () =>
-    Array.from({ length: 4 }, () => "+++--X"[int(6)]).join("");
+  const tile = () => Array.from({ length: 4 }, () => "+++--X"[int(6)]).join("");
   const list: World[] = Array.from({ length: worlds }, (_, i) => ({
     id: String.fromCharCode(65 + i),
     place: `Seed ${seed} street ${i + 1}`,

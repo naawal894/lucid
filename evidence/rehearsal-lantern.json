@@ -1,0 +1,1150 @@
+{
+ "asSupplied": {
+  "steps": [
+   {
+    "version": 1,
+    "command": {
+     "action": "open",
+     "world": "D",
+     "channel": "iris"
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 1,
+     "beats": 3,
+     "beatRef": "canal-1:beat-1",
+     "prefix": "0",
+     "own": "",
+     "message": "_",
+     "history": "iris/0//_",
+     "status": "open"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 1,
+     "beats": 3,
+     "beatRef": "canal-1:beat-1",
+     "prefix": "0",
+     "own": "",
+     "message": "_",
+     "history": "echo/0//_",
+     "status": "open"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 1,
+     "beats": 3,
+     "version": 1,
+     "world": "D",
+     "place": "Bell market",
+     "link": "clear",
+     "trace": [],
+     "histories": [],
+     "result": {
+      "rows": [],
+      "accumulated": 0,
+      "fractured": false,
+      "reason": null,
+      "final": 0
+     },
+     "pending": {}
+    }
+   },
+   {
+    "version": 2,
+    "command": {
+     "action": "choose",
+     "seat": "iris",
+     "bit": 0
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 1,
+     "beats": 3,
+     "beatRef": "canal-1:beat-1",
+     "prefix": "0",
+     "own": "0",
+     "message": "_",
+     "history": "iris/0//_",
+     "status": "sealed"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 1,
+     "beats": 3,
+     "beatRef": "canal-1:beat-1",
+     "prefix": "0",
+     "own": "",
+     "message": "_",
+     "history": "echo/0//_",
+     "status": "open"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 1,
+     "beats": 3,
+     "version": 2,
+     "world": "D",
+     "place": "Bell market",
+     "link": "clear",
+     "trace": [],
+     "histories": [],
+     "result": {
+      "rows": [],
+      "accumulated": 0,
+      "fractured": false,
+      "reason": null,
+      "final": 0
+     },
+     "pending": {
+      "iris": 0
+     }
+    }
+   },
+   {
+    "version": 3,
+    "command": {
+     "action": "choose",
+     "seat": "echo",
+     "bit": 0
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 2,
+     "beats": 3,
+     "beatRef": "canal-1:beat-2",
+     "prefix": "01",
+     "own": "0",
+     "message": "_",
+     "history": "iris/01/0/_",
+     "status": "open"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 2,
+     "beats": 3,
+     "beatRef": "canal-1:beat-2",
+     "prefix": "01",
+     "own": "0",
+     "message": "_",
+     "history": "echo/01/0/_",
+     "status": "open"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 2,
+     "beats": 3,
+     "version": 3,
+     "world": "D",
+     "place": "Bell market",
+     "link": "clear",
+     "trace": [
+      {
+       "echo": 0,
+       "iris": 0
+      }
+     ],
+     "histories": [
+      {
+       "iris": "iris/0//_",
+       "echo": "echo/0//_"
+      }
+     ],
+     "result": {
+      "rows": [
+       {
+        "beat": 1,
+        "iris": 0,
+        "echo": 0,
+        "position": 0,
+        "tile": "+",
+        "points": 1,
+        "accumulated": 1,
+        "fractured": false,
+        "reason": null
+       }
+      ],
+      "accumulated": 1,
+      "fractured": false,
+      "reason": null,
+      "final": 1
+     },
+     "pending": {}
+    }
+   },
+   {
+    "version": 4,
+    "command": {
+     "action": "choose",
+     "seat": "echo",
+     "bit": 0
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 2,
+     "beats": 3,
+     "beatRef": "canal-1:beat-2",
+     "prefix": "01",
+     "own": "0",
+     "message": "_",
+     "history": "iris/01/0/_",
+     "status": "open"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 2,
+     "beats": 3,
+     "beatRef": "canal-1:beat-2",
+     "prefix": "01",
+     "own": "00",
+     "message": "_",
+     "history": "echo/01/0/_",
+     "status": "sealed"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 2,
+     "beats": 3,
+     "version": 4,
+     "world": "D",
+     "place": "Bell market",
+     "link": "clear",
+     "trace": [
+      {
+       "echo": 0,
+       "iris": 0
+      }
+     ],
+     "histories": [
+      {
+       "iris": "iris/0//_",
+       "echo": "echo/0//_"
+      }
+     ],
+     "result": {
+      "rows": [
+       {
+        "beat": 1,
+        "iris": 0,
+        "echo": 0,
+        "position": 0,
+        "tile": "+",
+        "points": 1,
+        "accumulated": 1,
+        "fractured": false,
+        "reason": null
+       }
+      ],
+      "accumulated": 1,
+      "fractured": false,
+      "reason": null,
+      "final": 1
+     },
+     "pending": {
+      "echo": 0
+     }
+    }
+   },
+   {
+    "version": 5,
+    "command": {
+     "action": "choose",
+     "seat": "iris",
+     "bit": 1
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 3,
+     "beats": 3,
+     "beatRef": "canal-1:beat-3",
+     "prefix": "011",
+     "own": "01",
+     "message": "_",
+     "history": "iris/011/01/_",
+     "status": "open"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 3,
+     "beats": 3,
+     "beatRef": "canal-1:beat-3",
+     "prefix": "011",
+     "own": "00",
+     "message": "1",
+     "history": "echo/011/00/1",
+     "status": "open"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 3,
+     "beats": 3,
+     "version": 5,
+     "world": "D",
+     "place": "Bell market",
+     "link": "clear",
+     "trace": [
+      {
+       "echo": 0,
+       "iris": 0
+      },
+      {
+       "echo": 0,
+       "iris": 1
+      }
+     ],
+     "histories": [
+      {
+       "iris": "iris/0//_",
+       "echo": "echo/0//_"
+      },
+      {
+       "iris": "iris/01/0/_",
+       "echo": "echo/01/0/_"
+      }
+     ],
+     "result": {
+      "rows": [
+       {
+        "beat": 1,
+        "iris": 0,
+        "echo": 0,
+        "position": 0,
+        "tile": "+",
+        "points": 1,
+        "accumulated": 1,
+        "fractured": false,
+        "reason": null
+       },
+       {
+        "beat": 2,
+        "iris": 1,
+        "echo": 0,
+        "position": 2,
+        "tile": "-",
+        "points": 0,
+        "accumulated": 1,
+        "fractured": false,
+        "reason": null
+       }
+      ],
+      "accumulated": 1,
+      "fractured": false,
+      "reason": null,
+      "final": 1
+     },
+     "pending": {}
+    }
+   },
+   {
+    "version": 6,
+    "command": {
+     "action": "choose",
+     "seat": "iris",
+     "bit": 0
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 3,
+     "beats": 3,
+     "beatRef": "canal-1:beat-3",
+     "prefix": "011",
+     "own": "010",
+     "message": "_",
+     "history": "iris/011/01/_",
+     "status": "sealed"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 3,
+     "beats": 3,
+     "beatRef": "canal-1:beat-3",
+     "prefix": "011",
+     "own": "00",
+     "message": "1",
+     "history": "echo/011/00/1",
+     "status": "open"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 3,
+     "beats": 3,
+     "version": 6,
+     "world": "D",
+     "place": "Bell market",
+     "link": "clear",
+     "trace": [
+      {
+       "echo": 0,
+       "iris": 0
+      },
+      {
+       "echo": 0,
+       "iris": 1
+      }
+     ],
+     "histories": [
+      {
+       "iris": "iris/0//_",
+       "echo": "echo/0//_"
+      },
+      {
+       "iris": "iris/01/0/_",
+       "echo": "echo/01/0/_"
+      }
+     ],
+     "result": {
+      "rows": [
+       {
+        "beat": 1,
+        "iris": 0,
+        "echo": 0,
+        "position": 0,
+        "tile": "+",
+        "points": 1,
+        "accumulated": 1,
+        "fractured": false,
+        "reason": null
+       },
+       {
+        "beat": 2,
+        "iris": 1,
+        "echo": 0,
+        "position": 2,
+        "tile": "-",
+        "points": 0,
+        "accumulated": 1,
+        "fractured": false,
+        "reason": null
+       }
+      ],
+      "accumulated": 1,
+      "fractured": false,
+      "reason": null,
+      "final": 1
+     },
+     "pending": {
+      "iris": 0
+     }
+    }
+   },
+   {
+    "version": 7,
+    "command": {
+     "action": "choose",
+     "seat": "echo",
+     "bit": 1
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Awake",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 3,
+     "beats": 3,
+     "prefix": "011",
+     "own": "010",
+     "message": "_",
+     "history": "iris/011/01/_",
+     "status": "resolved"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Awake",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 3,
+     "beats": 3,
+     "prefix": "011",
+     "own": "001",
+     "message": "1",
+     "history": "echo/011/00/1",
+     "status": "resolved"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Awake",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 3,
+     "beats": 3,
+     "version": 7,
+     "world": "D",
+     "place": "Bell market",
+     "link": "clear",
+     "trace": [
+      {
+       "echo": 0,
+       "iris": 0
+      },
+      {
+       "echo": 0,
+       "iris": 1
+      },
+      {
+       "echo": 1,
+       "iris": 0
+      }
+     ],
+     "histories": [
+      {
+       "iris": "iris/0//_",
+       "echo": "echo/0//_"
+      },
+      {
+       "iris": "iris/01/0/_",
+       "echo": "echo/01/0/_"
+      },
+      {
+       "iris": "iris/011/01/_",
+       "echo": "echo/011/00/1"
+      }
+     ],
+     "result": {
+      "rows": [
+       {
+        "beat": 1,
+        "iris": 0,
+        "echo": 0,
+        "position": 0,
+        "tile": "+",
+        "points": 1,
+        "accumulated": 1,
+        "fractured": false,
+        "reason": null
+       },
+       {
+        "beat": 2,
+        "iris": 1,
+        "echo": 0,
+        "position": 2,
+        "tile": "-",
+        "points": 0,
+        "accumulated": 1,
+        "fractured": false,
+        "reason": null
+       },
+       {
+        "beat": 3,
+        "iris": 0,
+        "echo": 1,
+        "position": 1,
+        "tile": "+",
+        "points": 6,
+        "accumulated": 7,
+        "fractured": false,
+        "reason": null
+       }
+      ],
+      "accumulated": 7,
+      "fractured": false,
+      "reason": null,
+      "final": 7
+     }
+    }
+   },
+   {
+    "version": 8,
+    "command": {
+     "action": "publish"
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Awake",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 3,
+     "beats": 3,
+     "prefix": "011",
+     "own": "010",
+     "message": "_",
+     "history": "iris/011/01/_",
+     "status": "resolved"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Awake",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 3,
+     "beats": 3,
+     "prefix": "011",
+     "own": "001",
+     "message": "1",
+     "history": "echo/011/00/1",
+     "status": "resolved"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "canal-1",
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "title": "Lantern Canal",
+     "phase": "Published",
+     "kind": "rehearsal",
+     "channel": "iris",
+     "beat": 3,
+     "beats": 3,
+     "version": 8,
+     "world": "D",
+     "place": "Bell market",
+     "link": "clear",
+     "trace": [
+      {
+       "echo": 0,
+       "iris": 0
+      },
+      {
+       "echo": 0,
+       "iris": 1
+      },
+      {
+       "echo": 1,
+       "iris": 0
+      }
+     ],
+     "histories": [
+      {
+       "iris": "iris/0//_",
+       "echo": "echo/0//_"
+      },
+      {
+       "iris": "iris/01/0/_",
+       "echo": "echo/01/0/_"
+      },
+      {
+       "iris": "iris/011/01/_",
+       "echo": "echo/011/00/1"
+      }
+     ],
+     "result": {
+      "rows": [
+       {
+        "beat": 1,
+        "iris": 0,
+        "echo": 0,
+        "position": 0,
+        "tile": "+",
+        "points": 1,
+        "accumulated": 1,
+        "fractured": false,
+        "reason": null
+       },
+       {
+        "beat": 2,
+        "iris": 1,
+        "echo": 0,
+        "position": 2,
+        "tile": "-",
+        "points": 0,
+        "accumulated": 1,
+        "fractured": false,
+        "reason": null
+       },
+       {
+        "beat": 3,
+        "iris": 0,
+        "echo": 1,
+        "position": 1,
+        "tile": "+",
+        "points": 6,
+        "accumulated": 7,
+        "fractured": false,
+        "reason": null
+       }
+      ],
+      "accumulated": 7,
+      "fractured": false,
+      "reason": null,
+      "final": 7
+     }
+    }
+   }
+  ],
+  "events": [
+   {
+    "version": 1,
+    "actor": "keeper",
+    "key": "4fb2fca4-f879-4b87-9d8d-b17c06b7da28",
+    "command": {
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "world": "D",
+     "action": "open",
+     "channel": "iris",
+     "version": 0
+    },
+    "at": "2027-01-01T10:24:15.680Z"
+   },
+   {
+    "version": 2,
+    "actor": "iris",
+    "key": "8a399541-cb98-4379-bbc8-27aed6ff79e3",
+    "command": {
+     "bit": 0,
+     "beat": 1,
+     "seat": "iris",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:15.763Z"
+   },
+   {
+    "version": 3,
+    "actor": "echo",
+    "key": "1aac8198-a44c-4516-94b6-1eb48c746268",
+    "command": {
+     "bit": 0,
+     "beat": 1,
+     "seat": "echo",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:15.840Z"
+   },
+   {
+    "version": 4,
+    "actor": "echo",
+    "key": "a51ecd9c-5fe4-4b8c-985c-4cc4919bd173",
+    "command": {
+     "bit": 0,
+     "beat": 2,
+     "seat": "echo",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:15.922Z"
+   },
+   {
+    "version": 5,
+    "actor": "iris",
+    "key": "1271c76a-1fab-48db-8e88-dc8a987dba94",
+    "command": {
+     "bit": 1,
+     "beat": 2,
+     "seat": "iris",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:15.972Z"
+   },
+   {
+    "version": 6,
+    "actor": "iris",
+    "key": "b8d7e2cd-1f45-465a-a316-682c804e62ae",
+    "command": {
+     "bit": 0,
+     "beat": 3,
+     "seat": "iris",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.023Z"
+   },
+   {
+    "version": 7,
+    "actor": "echo",
+    "key": "17aef540-e251-4b4f-9da7-27459251fddd",
+    "command": {
+     "bit": 1,
+     "beat": 3,
+     "seat": "echo",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.064Z"
+   },
+   {
+    "version": 8,
+    "actor": "keeper",
+    "key": "de6c0677-25dd-4a02-b16d-e1534291cc01",
+    "command": {
+     "action": "publish",
+     "version": 7
+    },
+    "at": "2027-01-01T10:24:16.102Z"
+   }
+  ],
+  "final": {
+   "role": "keeper",
+   "dive": "canal-1",
+   "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+   "title": "Lantern Canal",
+   "phase": "Published",
+   "kind": "rehearsal",
+   "channel": "iris",
+   "beat": 3,
+   "beats": 3,
+   "version": 8,
+   "world": "D",
+   "place": "Bell market",
+   "link": "clear",
+   "trace": [
+    {
+     "echo": 0,
+     "iris": 0
+    },
+    {
+     "echo": 0,
+     "iris": 1
+    },
+    {
+     "echo": 1,
+     "iris": 0
+    }
+   ],
+   "histories": [
+    {
+     "iris": "iris/0//_",
+     "echo": "echo/0//_"
+    },
+    {
+     "iris": "iris/01/0/_",
+     "echo": "echo/01/0/_"
+    },
+    {
+     "iris": "iris/011/01/_",
+     "echo": "echo/011/00/1"
+    }
+   ],
+   "result": {
+    "rows": [
+     {
+      "beat": 1,
+      "iris": 0,
+      "echo": 0,
+      "position": 0,
+      "tile": "+",
+      "points": 1,
+      "accumulated": 1,
+      "fractured": false,
+      "reason": null
+     },
+     {
+      "beat": 2,
+      "iris": 1,
+      "echo": 0,
+      "position": 2,
+      "tile": "-",
+      "points": 0,
+      "accumulated": 1,
+      "fractured": false,
+      "reason": null
+     },
+     {
+      "beat": 3,
+      "iris": 0,
+      "echo": 1,
+      "position": 1,
+      "tile": "+",
+      "points": 6,
+      "accumulated": 7,
+      "fractured": false,
+      "reason": null
+     }
+    ],
+    "accumulated": 7,
+    "fractured": false,
+    "reason": null,
+    "final": 7
+   }
+  }
+ },
+ "reversed": {
+  "events": [
+   {
+    "version": 1,
+    "actor": "keeper",
+    "key": "f6a578f7-2691-4cda-8d17-000c8379de9b",
+    "command": {
+     "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+     "world": "D",
+     "action": "open",
+     "channel": "iris",
+     "version": 0
+    },
+    "at": "2027-01-01T10:24:16.144Z"
+   },
+   {
+    "version": 2,
+    "actor": "echo",
+    "key": "2675bff7-84a5-4cba-b22e-836e114b20dc",
+    "command": {
+     "bit": 0,
+     "beat": 1,
+     "seat": "echo",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.167Z"
+   },
+   {
+    "version": 3,
+    "actor": "iris",
+    "key": "8ba12589-94c3-4fdf-a5b5-e71857997749",
+    "command": {
+     "bit": 0,
+     "beat": 1,
+     "seat": "iris",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.188Z"
+   },
+   {
+    "version": 4,
+    "actor": "iris",
+    "key": "f246e9c6-072f-4306-be5b-9c6662f01ecf",
+    "command": {
+     "bit": 1,
+     "beat": 2,
+     "seat": "iris",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.210Z"
+   },
+   {
+    "version": 5,
+    "actor": "echo",
+    "key": "1ae71001-10db-4346-ba25-4b91f75238de",
+    "command": {
+     "bit": 0,
+     "beat": 2,
+     "seat": "echo",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.237Z"
+   },
+   {
+    "version": 6,
+    "actor": "echo",
+    "key": "4b806f84-960f-4e8f-8f2d-7f7b9470f7a0",
+    "command": {
+     "bit": 1,
+     "beat": 3,
+     "seat": "echo",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.260Z"
+   },
+   {
+    "version": 7,
+    "actor": "iris",
+    "key": "4ac5c30a-56fb-4ab3-9490-519d646e0d7c",
+    "command": {
+     "bit": 0,
+     "beat": 3,
+     "seat": "iris",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.290Z"
+   },
+   {
+    "version": 8,
+    "actor": "keeper",
+    "key": "9a90033c-5b9e-4dd2-94c1-238122738a64",
+    "command": {
+     "action": "publish",
+     "version": 7
+    },
+    "at": "2027-01-01T10:24:16.316Z"
+   }
+  ],
+  "final": {
+   "role": "keeper",
+   "dive": "canal-2",
+   "atlas": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+   "title": "Lantern Canal",
+   "phase": "Published",
+   "kind": "rehearsal",
+   "channel": "iris",
+   "beat": 3,
+   "beats": 3,
+   "version": 8,
+   "world": "D",
+   "place": "Bell market",
+   "link": "clear",
+   "trace": [
+    {
+     "echo": 0,
+     "iris": 0
+    },
+    {
+     "echo": 0,
+     "iris": 1
+    },
+    {
+     "echo": 1,
+     "iris": 0
+    }
+   ],
+   "histories": [
+    {
+     "iris": "iris/0//_",
+     "echo": "echo/0//_"
+    },
+    {
+     "iris": "iris/01/0/_",
+     "echo": "echo/01/0/_"
+    },
+    {
+     "iris": "iris/011/01/_",
+     "echo": "echo/011/00/1"
+    }
+   ],
+   "result": {
+    "rows": [
+     {
+      "beat": 1,
+      "iris": 0,
+      "echo": 0,
+      "position": 0,
+      "tile": "+",
+      "points": 1,
+      "accumulated": 1,
+      "fractured": false,
+      "reason": null
+     },
+     {
+      "beat": 2,
+      "iris": 1,
+      "echo": 0,
+      "position": 2,
+      "tile": "-",
+      "points": 0,
+      "accumulated": 1,
+      "fractured": false,
+      "reason": null
+     },
+     {
+      "beat": 3,
+      "iris": 0,
+      "echo": 1,
+      "position": 1,
+      "tile": "+",
+      "points": 6,
+      "accumulated": 7,
+      "fractured": false,
+      "reason": null
+     }
+    ],
+    "accumulated": 7,
+    "fractured": false,
+    "reason": null,
+    "final": 7
+   }
+  }
+ }
+}

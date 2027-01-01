@@ -1,0 +1,1332 @@
+{
+ "rounds": [
+  {
+   "history": {
+    "beats": 3,
+    "initial": {
+     "phase": "Dreaming",
+     "version": 5,
+     "done": 2,
+     "pending": {},
+     "trace": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    "operations": [
+     {
+      "op": "iris-last",
+      "client": "iris",
+      "order": 0,
+      "key": "iris-last",
+      "actor": "iris",
+      "args": {
+       "action": "choose",
+       "seat": "iris",
+       "beat": 3,
+       "bit": 1
+      },
+      "invoked": 18496.6893,
+      "completed": 18506.8034,
+      "response": {
+       "status": 200,
+       "body": {
+        "dive": "race-10",
+        "action": "choose",
+        "seat": "iris",
+        "beat": 3,
+        "bit": 1,
+        "status": "sealed"
+       }
+      }
+     },
+     {
+      "op": "echo-last",
+      "client": "echo",
+      "order": 0,
+      "key": "echo-last",
+      "actor": "echo",
+      "args": {
+       "action": "choose",
+       "seat": "echo",
+       "beat": 3,
+       "bit": 0
+      },
+      "invoked": 18496.9448,
+      "completed": 18509.5242,
+      "response": {
+       "status": 200,
+       "body": {
+        "dive": "race-10",
+        "action": "choose",
+        "seat": "echo",
+        "beat": 3,
+        "bit": 0,
+        "status": "sealed"
+       }
+      }
+     },
+     {
+      "op": "iris-other",
+      "client": "iris",
+      "order": 1,
+      "key": "iris-other",
+      "actor": "iris",
+      "args": {
+       "action": "choose",
+       "seat": "iris",
+       "beat": 3,
+       "bit": 0
+      },
+      "invoked": 18497.1492,
+      "completed": 18511.5578,
+      "response": {
+       "status": 409
+      }
+     },
+     {
+      "op": "iris-retry",
+      "client": "iris",
+      "order": 2,
+      "key": "iris-last",
+      "actor": "iris",
+      "args": {
+       "action": "choose",
+       "seat": "iris",
+       "beat": 3,
+       "bit": 1
+      },
+      "invoked": 18497.291,
+      "completed": 18514.3806,
+      "response": {
+       "status": 200,
+       "body": {
+        "dive": "race-10",
+        "action": "choose",
+        "seat": "iris",
+        "beat": 3,
+        "bit": 1,
+        "status": "sealed"
+       }
+      }
+     },
+     {
+      "op": "stale",
+      "client": "echo",
+      "order": 1,
+      "key": "stale",
+      "actor": "echo",
+      "args": {
+       "action": "choose",
+       "seat": "echo",
+       "beat": 2,
+       "bit": 1
+      },
+      "invoked": 18497.4275,
+      "completed": 18519.2743,
+      "response": {
+       "status": 409
+      }
+     },
+     {
+      "op": "publish",
+      "client": "keeper",
+      "order": 0,
+      "key": "publish",
+      "actor": "keeper",
+      "args": {
+       "action": "publish",
+       "version": 7
+      },
+      "invoked": 18497.564,
+      "completed": 18529.9063,
+      "response": {
+       "status": 200,
+       "body": {
+        "dive": "race-10",
+        "action": "publish",
+        "version": 8,
+        "phase": "Published"
+       }
+      }
+     }
+    ],
+    "final": {
+     "version": 8,
+     "phase": "Published",
+     "trace": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "verdict": {
+    "linearizable": true,
+    "legalOrder": [
+     "iris-last",
+     "echo-last",
+     "iris-other",
+     "iris-retry",
+     "stale",
+     "publish"
+    ]
+   },
+   "journal": [
+    {
+     "version": 1,
+     "actor": "keeper",
+     "key": "b7a0332c-b74a-44eb-83dc-1b661846a1cb",
+     "command": {
+      "world": "D",
+      "action": "open",
+      "channel": "iris",
+      "version": 0
+     },
+     "at": "2027-01-01T10:24:22.475Z"
+    },
+    {
+     "version": 2,
+     "actor": "iris",
+     "key": "dc629414-d763-426a-90b9-9ffd647a8d7c",
+     "command": {
+      "bit": 0,
+      "beat": 1,
+      "seat": "iris",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.482Z"
+    },
+    {
+     "version": 3,
+     "actor": "echo",
+     "key": "d25aeec5-360f-4994-a834-2135349b2a33",
+     "command": {
+      "bit": 0,
+      "beat": 1,
+      "seat": "echo",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.485Z"
+    },
+    {
+     "version": 4,
+     "actor": "iris",
+     "key": "380e44f3-d264-431e-b6c1-905fc67cb8d0",
+     "command": {
+      "bit": 0,
+      "beat": 2,
+      "seat": "iris",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.491Z"
+    },
+    {
+     "version": 5,
+     "actor": "echo",
+     "key": "6e4717ae-415b-48fb-b888-063e215043e8",
+     "command": {
+      "bit": 0,
+      "beat": 2,
+      "seat": "echo",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.494Z"
+    },
+    {
+     "version": 6,
+     "actor": "iris",
+     "key": "iris-last",
+     "command": {
+      "bit": 1,
+      "beat": 3,
+      "seat": "iris",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.505Z"
+    },
+    {
+     "version": 7,
+     "actor": "echo",
+     "key": "echo-last",
+     "command": {
+      "bit": 0,
+      "beat": 3,
+      "seat": "echo",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.507Z"
+    },
+    {
+     "version": 8,
+     "actor": "keeper",
+     "key": "publish",
+     "command": {
+      "action": "publish",
+      "version": 7
+     },
+     "at": "2027-01-01T10:24:22.524Z"
+    }
+   ]
+  },
+  {
+   "history": {
+    "beats": 3,
+    "initial": {
+     "phase": "Dreaming",
+     "version": 5,
+     "done": 2,
+     "pending": {},
+     "trace": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    "operations": [
+     {
+      "op": "iris-last",
+      "client": "iris",
+      "order": 0,
+      "key": "iris-last",
+      "actor": "iris",
+      "args": {
+       "action": "choose",
+       "seat": "iris",
+       "beat": 3,
+       "bit": 1
+      },
+      "invoked": 18571.3074,
+      "completed": 18579.2953,
+      "response": {
+       "status": 200,
+       "body": {
+        "dive": "race-11",
+        "action": "choose",
+        "seat": "iris",
+        "beat": 3,
+        "bit": 1,
+        "status": "sealed"
+       }
+      }
+     },
+     {
+      "op": "echo-last",
+      "client": "echo",
+      "order": 0,
+      "key": "echo-last",
+      "actor": "echo",
+      "args": {
+       "action": "choose",
+       "seat": "echo",
+       "beat": 3,
+       "bit": 0
+      },
+      "invoked": 18571.6458,
+      "completed": 18582.2698,
+      "response": {
+       "status": 200,
+       "body": {
+        "dive": "race-11",
+        "action": "choose",
+        "seat": "echo",
+        "beat": 3,
+        "bit": 0,
+        "status": "sealed"
+       }
+      }
+     },
+     {
+      "op": "iris-other",
+      "client": "iris",
+      "order": 1,
+      "key": "iris-other",
+      "actor": "iris",
+      "args": {
+       "action": "choose",
+       "seat": "iris",
+       "beat": 3,
+       "bit": 0
+      },
+      "invoked": 18571.8039,
+      "completed": 18584.4997,
+      "response": {
+       "status": 409
+      }
+     },
+     {
+      "op": "iris-retry",
+      "client": "iris",
+      "order": 2,
+      "key": "iris-last",
+      "actor": "iris",
+      "args": {
+       "action": "choose",
+       "seat": "iris",
+       "beat": 3,
+       "bit": 1
+      },
+      "invoked": 18571.9471,
+      "completed": 18590.0731,
+      "response": {
+       "status": 200,
+       "body": {
+        "dive": "race-11",
+        "action": "choose",
+        "seat": "iris",
+        "beat": 3,
+        "bit": 1,
+        "status": "sealed"
+       }
+      }
+     },
+     {
+      "op": "stale",
+      "client": "echo",
+      "order": 1,
+      "key": "stale",
+      "actor": "echo",
+      "args": {
+       "action": "choose",
+       "seat": "echo",
+       "beat": 2,
+       "bit": 1
+      },
+      "invoked": 18572.0815,
+      "completed": 18585.6688,
+      "response": {
+       "status": 409
+      }
+     },
+     {
+      "op": "publish",
+      "client": "keeper",
+      "order": 0,
+      "key": "publish",
+      "actor": "keeper",
+      "args": {
+       "action": "publish",
+       "version": 7
+      },
+      "invoked": 18572.212,
+      "completed": 18589.5223,
+      "response": {
+       "status": 200,
+       "body": {
+        "dive": "race-11",
+        "action": "publish",
+        "version": 8,
+        "phase": "Published"
+       }
+      }
+     }
+    ],
+    "final": {
+     "version": 8,
+     "phase": "Published",
+     "trace": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "verdict": {
+    "linearizable": true,
+    "legalOrder": [
+     "iris-last",
+     "echo-last",
+     "iris-other",
+     "iris-retry",
+     "stale",
+     "publish"
+    ]
+   },
+   "journal": [
+    {
+     "version": 1,
+     "actor": "keeper",
+     "key": "ee7e4438-678c-4cc1-85ab-b7a27f81034d",
+     "command": {
+      "world": "D",
+      "action": "open",
+      "channel": "iris",
+      "version": 0
+     },
+     "at": "2027-01-01T10:24:22.546Z"
+    },
+    {
+     "version": 2,
+     "actor": "iris",
+     "key": "5bf8cc18-21d7-4359-a276-58577306b274",
+     "command": {
+      "bit": 0,
+      "beat": 1,
+      "seat": "iris",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.554Z"
+    },
+    {
+     "version": 3,
+     "actor": "echo",
+     "key": "a88cb24b-2348-4720-b947-2f08e32ff8bb",
+     "command": {
+      "bit": 0,
+      "beat": 1,
+      "seat": "echo",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.558Z"
+    },
+    {
+     "version": 4,
+     "actor": "echo",
+     "key": "32ab68a4-88a5-4ad0-aa15-0bdc39a72f23",
+     "command": {
+      "bit": 0,
+      "beat": 2,
+      "seat": "echo",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.565Z"
+    },
+    {
+     "version": 5,
+     "actor": "iris",
+     "key": "cf4de541-afc7-441e-a3f3-e70d6284ff9f",
+     "command": {
+      "bit": 0,
+      "beat": 2,
+      "seat": "iris",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.568Z"
+    },
+    {
+     "version": 6,
+     "actor": "iris",
+     "key": "iris-last",
+     "command": {
+      "bit": 1,
+      "beat": 3,
+      "seat": "iris",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.577Z"
+    },
+    {
+     "version": 7,
+     "actor": "echo",
+     "key": "echo-last",
+     "command": {
+      "bit": 0,
+      "beat": 3,
+      "seat": "echo",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.580Z"
+    },
+    {
+     "version": 8,
+     "actor": "keeper",
+     "key": "publish",
+     "command": {
+      "action": "publish",
+      "version": 7
+     },
+     "at": "2027-01-01T10:24:22.587Z"
+    }
+   ]
+  },
+  {
+   "history": {
+    "beats": 3,
+    "initial": {
+     "phase": "Dreaming",
+     "version": 5,
+     "done": 2,
+     "pending": {},
+     "trace": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    },
+    "operations": [
+     {
+      "op": "iris-last",
+      "client": "iris",
+      "order": 0,
+      "key": "iris-last",
+      "actor": "iris",
+      "args": {
+       "action": "choose",
+       "seat": "iris",
+       "beat": 3,
+       "bit": 1
+      },
+      "invoked": 18621.7187,
+      "completed": 18632.8887,
+      "response": {
+       "status": 200,
+       "body": {
+        "dive": "race-12",
+        "action": "choose",
+        "seat": "iris",
+        "beat": 3,
+        "bit": 1,
+        "status": "sealed"
+       }
+      }
+     },
+     {
+      "op": "echo-last",
+      "client": "echo",
+      "order": 0,
+      "key": "echo-last",
+      "actor": "echo",
+      "args": {
+       "action": "choose",
+       "seat": "echo",
+       "beat": 3,
+       "bit": 0
+      },
+      "invoked": 18622.0515,
+      "completed": 18630.3566,
+      "response": {
+       "status": 200,
+       "body": {
+        "dive": "race-12",
+        "action": "choose",
+        "seat": "echo",
+        "beat": 3,
+        "bit": 0,
+        "status": "sealed"
+       }
+      }
+     },
+     {
+      "op": "iris-other",
+      "client": "iris",
+      "order": 1,
+      "key": "iris-other",
+      "actor": "iris",
+      "args": {
+       "action": "choose",
+       "seat": "iris",
+       "beat": 3,
+       "bit": 0
+      },
+      "invoked": 18622.3261,
+      "completed": 18637.1796,
+      "response": {
+       "status": 409
+      }
+     },
+     {
+      "op": "iris-retry",
+      "client": "iris",
+      "order": 2,
+      "key": "iris-last",
+      "actor": "iris",
+      "args": {
+       "action": "choose",
+       "seat": "iris",
+       "beat": 3,
+       "bit": 1
+      },
+      "invoked": 18622.5322,
+      "completed": 18641.5992,
+      "response": {
+       "status": 200,
+       "body": {
+        "dive": "race-12",
+        "action": "choose",
+        "seat": "iris",
+        "beat": 3,
+        "bit": 1,
+        "status": "sealed"
+       }
+      }
+     },
+     {
+      "op": "stale",
+      "client": "echo",
+      "order": 1,
+      "key": "stale",
+      "actor": "echo",
+      "args": {
+       "action": "choose",
+       "seat": "echo",
+       "beat": 2,
+       "bit": 1
+      },
+      "invoked": 18622.6744,
+      "completed": 18635.4004,
+      "response": {
+       "status": 409
+      }
+     },
+     {
+      "op": "publish",
+      "client": "keeper",
+      "order": 0,
+      "key": "publish",
+      "actor": "keeper",
+      "args": {
+       "action": "publish",
+       "version": 7
+      },
+      "invoked": 18622.8249,
+      "completed": 18640.7309,
+      "response": {
+       "status": 200,
+       "body": {
+        "dive": "race-12",
+        "action": "publish",
+        "version": 8,
+        "phase": "Published"
+       }
+      }
+     }
+    ],
+    "final": {
+     "version": 8,
+     "phase": "Published",
+     "trace": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "verdict": {
+    "linearizable": true,
+    "legalOrder": [
+     "iris-last",
+     "echo-last",
+     "iris-other",
+     "iris-retry",
+     "stale",
+     "publish"
+    ]
+   },
+   "journal": [
+    {
+     "version": 1,
+     "actor": "keeper",
+     "key": "3df9e67c-02e4-4c6a-aad3-5eab7a130b4d",
+     "command": {
+      "world": "D",
+      "action": "open",
+      "channel": "iris",
+      "version": 0
+     },
+     "at": "2027-01-01T10:24:22.600Z"
+    },
+    {
+     "version": 2,
+     "actor": "iris",
+     "key": "3240f7dd-5e7f-4f01-b475-7e7036464888",
+     "command": {
+      "bit": 0,
+      "beat": 1,
+      "seat": "iris",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.607Z"
+    },
+    {
+     "version": 3,
+     "actor": "echo",
+     "key": "25c6c557-b87a-4f16-a081-a930e0261895",
+     "command": {
+      "bit": 0,
+      "beat": 1,
+      "seat": "echo",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.610Z"
+    },
+    {
+     "version": 4,
+     "actor": "iris",
+     "key": "f04c7a0b-6223-4b0d-a90b-9ba5cba59f3a",
+     "command": {
+      "bit": 0,
+      "beat": 2,
+      "seat": "iris",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.616Z"
+    },
+    {
+     "version": 5,
+     "actor": "echo",
+     "key": "43301342-a352-42e5-a5c5-268fcd85df4c",
+     "command": {
+      "bit": 0,
+      "beat": 2,
+      "seat": "echo",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.619Z"
+    },
+    {
+     "version": 6,
+     "actor": "echo",
+     "key": "echo-last",
+     "command": {
+      "bit": 0,
+      "beat": 3,
+      "seat": "echo",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.628Z"
+    },
+    {
+     "version": 7,
+     "actor": "iris",
+     "key": "iris-last",
+     "command": {
+      "bit": 1,
+      "beat": 3,
+      "seat": "iris",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:24:22.631Z"
+    },
+    {
+     "version": 8,
+     "actor": "keeper",
+     "key": "publish",
+     "command": {
+      "action": "publish",
+      "version": 7
+     },
+     "at": "2027-01-01T10:24:22.638Z"
+    }
+   ]
+  }
+ ],
+ "altered": {
+  "changed": "stale: 409 recorded as 200",
+  "verdict": {
+   "linearizable": false,
+   "failingPrefix": [
+    "iris-last",
+    "echo-last",
+    "iris-other",
+    "iris-retry",
+    "stale"
+   ],
+   "contradictions": [
+    {
+     "after": [
+      "iris-last",
+      "echo-last",
+      "iris-other",
+      "iris-retry"
+     ],
+     "state": "v7 Awake beat 4",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "iris-last",
+      "echo-last",
+      "iris-other"
+     ],
+     "state": "v7 Awake beat 4",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "iris-last",
+      "echo-last",
+      "iris-retry"
+     ],
+     "state": "v7 Awake beat 4",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "iris-last",
+      "echo-last"
+     ],
+     "state": "v7 Awake beat 4",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "iris-last",
+      "iris-other",
+      "iris-retry"
+     ],
+     "state": "v6 Dreaming beat 3",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "iris-last",
+      "iris-other"
+     ],
+     "state": "v6 Dreaming beat 3",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "iris-last",
+      "iris-retry"
+     ],
+     "state": "v6 Dreaming beat 3",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "iris-last"
+     ],
+     "state": "v6 Dreaming beat 3",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "echo-last",
+      "iris-last",
+      "iris-other",
+      "iris-retry"
+     ],
+     "state": "v7 Awake beat 4",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "echo-last",
+      "iris-last",
+      "iris-other"
+     ],
+     "state": "v7 Awake beat 4",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "echo-last",
+      "iris-last",
+      "iris-retry"
+     ],
+     "state": "v7 Awake beat 4",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "echo-last",
+      "iris-last"
+     ],
+     "state": "v7 Awake beat 4",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "echo-last"
+     ],
+     "state": "v6 Dreaming beat 3",
+     "operation": "iris-other",
+     "specification": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 3,
+       "bit": 0,
+       "status": "sealed"
+      }
+     },
+     "recorded": {
+      "status": 409
+     }
+    },
+    {
+     "after": [
+      "echo-last",
+      "iris-retry",
+      "iris-other"
+     ],
+     "state": "v7 Awake beat 4",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "echo-last",
+      "iris-retry"
+     ],
+     "state": "v7 Awake beat 4",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "echo-last"
+     ],
+     "state": "v6 Dreaming beat 3",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [],
+     "state": "v5 Dreaming beat 3",
+     "operation": "iris-other",
+     "specification": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 3,
+       "bit": 0,
+       "status": "sealed"
+      }
+     },
+     "recorded": {
+      "status": 409
+     }
+    },
+    {
+     "after": [
+      "iris-retry",
+      "echo-last",
+      "iris-other"
+     ],
+     "state": "v7 Awake beat 4",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "iris-retry",
+      "echo-last"
+     ],
+     "state": "v7 Awake beat 4",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "iris-retry",
+      "iris-other"
+     ],
+     "state": "v6 Dreaming beat 3",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [
+      "iris-retry"
+     ],
+     "state": "v6 Dreaming beat 3",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    },
+    {
+     "after": [],
+     "state": "v5 Dreaming beat 3",
+     "operation": "stale",
+     "specification": {
+      "status": 409,
+      "body": null
+     },
+     "recorded": {
+      "status": 200,
+      "body": {
+       "action": "choose",
+       "beat": 2,
+       "bit": 1,
+       "status": "sealed"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

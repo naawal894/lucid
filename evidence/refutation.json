@@ -1,0 +1,387 @@
+{
+  "mode": "silent",
+  "underwater": false,
+  "status": "No safe policy",
+  "refutation": {
+    "key": "iris/1//_",
+    "zero": {
+      "key": "echo/1//_",
+      "zero": {
+        "case": "B",
+        "reason": "Beat 1: tile X"
+      },
+      "one": {
+        "key": "iris/11/0/_",
+        "zero": {
+          "key": "echo/11/1/_",
+          "zero": {
+            "case": "A",
+            "reason": "Beat 2: tile X"
+          },
+          "one": {
+            "case": "A",
+            "reason": "Beat 2: tile X"
+          }
+        },
+        "one": {
+          "key": "echo/11/1/_",
+          "zero": {
+            "key": "echo/0//_",
+            "zero": {
+              "key": "echo/01/0/_",
+              "zero": {
+                "key": "echo/00/0/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              },
+              "one": {
+                "key": "echo/00/0/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              }
+            },
+            "one": {
+              "key": "echo/01/1/_",
+              "zero": {
+                "key": "echo/00/1/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              },
+              "one": {
+                "key": "echo/00/1/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              }
+            }
+          },
+          "one": {
+            "key": "echo/0//_",
+            "zero": {
+              "key": "echo/01/0/_",
+              "zero": {
+                "key": "echo/00/0/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              },
+              "one": {
+                "key": "echo/00/0/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              }
+            },
+            "one": {
+              "key": "echo/01/1/_",
+              "zero": {
+                "key": "echo/00/1/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              },
+              "one": {
+                "key": "echo/00/1/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "one": {
+      "key": "echo/1//_",
+      "zero": {
+        "key": "iris/11/1/_",
+        "zero": {
+          "key": "echo/11/0/_",
+          "zero": {
+            "case": "A",
+            "reason": "Beat 2: tile X"
+          },
+          "one": {
+            "case": "A",
+            "reason": "Beat 2: tile X"
+          }
+        },
+        "one": {
+          "key": "echo/11/0/_",
+          "zero": {
+            "key": "echo/0//_",
+            "zero": {
+              "key": "echo/01/0/_",
+              "zero": {
+                "key": "echo/00/0/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              },
+              "one": {
+                "key": "echo/00/0/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              }
+            },
+            "one": {
+              "key": "echo/01/1/_",
+              "zero": {
+                "key": "echo/00/1/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              },
+              "one": {
+                "key": "echo/00/1/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              }
+            }
+          },
+          "one": {
+            "key": "echo/0//_",
+            "zero": {
+              "key": "echo/01/0/_",
+              "zero": {
+                "key": "echo/00/0/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              },
+              "one": {
+                "key": "echo/00/0/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              }
+            },
+            "one": {
+              "key": "echo/01/1/_",
+              "zero": {
+                "key": "echo/00/1/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              },
+              "one": {
+                "key": "echo/00/1/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              }
+            }
+          }
+        }
+      },
+      "one": {
+        "key": "iris/11/1/_",
+        "zero": {
+          "key": "echo/11/1/_",
+          "zero": {
+            "case": "A",
+            "reason": "Beat 2: tile X"
+          },
+          "one": {
+            "case": "A",
+            "reason": "Beat 2: tile X"
+          }
+        },
+        "one": {
+          "key": "echo/11/1/_",
+          "zero": {
+            "key": "echo/0//_",
+            "zero": {
+              "key": "echo/01/0/_",
+              "zero": {
+                "key": "echo/00/0/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              },
+              "one": {
+                "key": "echo/00/0/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              }
+            },
+            "one": {
+              "key": "echo/01/1/_",
+              "zero": {
+                "key": "echo/00/1/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              },
+              "one": {
+                "key": "echo/00/1/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              }
+            }
+          },
+          "one": {
+            "key": "echo/0//_",
+            "zero": {
+              "key": "echo/01/0/_",
+              "zero": {
+                "key": "echo/00/0/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              },
+              "one": {
+                "key": "echo/00/0/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              }
+            },
+            "one": {
+              "key": "echo/01/1/_",
+              "zero": {
+                "key": "echo/00/1/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              },
+              "one": {
+                "key": "echo/00/1/_",
+                "zero": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                },
+                "one": {
+                  "case": "D",
+                  "reason": "Beat 2: tile X"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

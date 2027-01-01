@@ -1,0 +1,102 @@
+{
+ "measuredAt": "2027-01-01T10:29:35.206Z",
+ "predictionSha256": "7fc50e3df293e2964c8d89d35d4b805ea85f090cfa79ce0c32103d44008643de",
+ "modes": {
+  "silent": {
+   "original": {
+    "safeVectors": 4,
+    "pureFloor": 7,
+    "value": "7",
+    "tight": [
+     "A",
+     "B"
+    ]
+   },
+   "changed": {
+    "safeVectors": 4,
+    "pureFloor": 7,
+    "value": "7",
+    "tight": [
+     "A",
+     "B"
+    ]
+   },
+   "firstChangedHistory": {
+    "history": "echo/10/0/_",
+    "originalWorlds": [
+     "A"
+    ],
+    "changedWorlds": [
+     "A",
+     "B"
+    ]
+   },
+   "firstRemovedVector": null,
+   "firstAddedVector": null
+  },
+  "iris": {
+   "original": {
+    "safeVectors": 4,
+    "pureFloor": 7,
+    "value": "7",
+    "tight": [
+     "A",
+     "B"
+    ]
+   },
+   "changed": {
+    "safeVectors": 4,
+    "pureFloor": 7,
+    "value": "7",
+    "tight": [
+     "A",
+     "B"
+    ]
+   },
+   "firstChangedHistory": {
+    "history": "echo/10/0/0",
+    "originalWorlds": [
+     "A"
+    ],
+    "changedWorlds": [
+     "A",
+     "B"
+    ]
+   },
+   "firstRemovedVector": null,
+   "firstAddedVector": null
+  },
+  "echo": {
+   "original": {
+    "safeVectors": 4,
+    "pureFloor": 7,
+    "value": "7",
+    "tight": [
+     "A",
+     "B"
+    ]
+   },
+   "changed": {
+    "safeVectors": 4,
+    "pureFloor": 7,
+    "value": "7",
+    "tight": [
+     "A",
+     "B"
+    ]
+   },
+   "firstChangedHistory": {
+    "history": "echo/10/0/_",
+    "originalWorlds": [
+     "A"
+    ],
+    "changedWorlds": [
+     "A",
+     "B"
+    ]
+   },
+   "firstRemovedVector": null,
+   "firstAddedVector": null
+  }
+ }
+}

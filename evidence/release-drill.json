@@ -1,0 +1,89 @@
+[
+ {
+  "stage": "current release",
+  "release": "sha256:7ce1c0e84779df28bf59c61b7f1b6f4fa3a9581f19ae4fda829115400e0142c4",
+  "promote": false,
+  "checks": [
+   {
+    "name": "service is reachable",
+    "pass": true,
+    "detail": "east"
+   },
+   {
+    "name": "canal recording keeps its known score",
+    "pass": false,
+    "detail": "expected 9, got 7"
+   },
+   {
+    "name": "guide projection has no journal version",
+    "pass": true
+   },
+   {
+    "name": "workers stored eight projections",
+    "pass": true,
+    "detail": "8"
+   }
+  ],
+  "databaseVersion": "CorrectionLookup1767229200000",
+  "decisions": 8,
+  "oldestDiveStillReads": "Published"
+ },
+ {
+  "stage": "candidate",
+  "release": "sha256:3b81481ad95e7389ac402a9f908897fc2f8c90de35f4b68301e2a9928c5024ef",
+  "promote": true,
+  "checks": [
+   {
+    "name": "service is reachable",
+    "pass": true,
+    "detail": "east"
+   },
+   {
+    "name": "canal recording keeps its known score",
+    "pass": true,
+    "detail": "expected 9, got 9"
+   },
+   {
+    "name": "guide projection has no journal version",
+    "pass": true
+   },
+   {
+    "name": "workers stored eight projections",
+    "pass": true,
+    "detail": "8"
+   }
+  ],
+  "databaseVersion": "CorrectionLookup1767229200000",
+  "decisions": 16,
+  "oldestDiveStillReads": "Published"
+ },
+ {
+  "stage": "rolled back to current release",
+  "release": "sha256:7ce1c0e84779df28bf59c61b7f1b6f4fa3a9581f19ae4fda829115400e0142c4",
+  "promote": false,
+  "checks": [
+   {
+    "name": "service is reachable",
+    "pass": true,
+    "detail": "east"
+   },
+   {
+    "name": "canal recording keeps its known score",
+    "pass": false,
+    "detail": "expected 9, got 7"
+   },
+   {
+    "name": "guide projection has no journal version",
+    "pass": true
+   },
+   {
+    "name": "workers stored eight projections",
+    "pass": true,
+    "detail": "8"
+   }
+  ],
+  "databaseVersion": "CorrectionLookup1767229200000",
+  "decisions": 24,
+  "oldestDiveStillReads": "Published"
+ }
+]

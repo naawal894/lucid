@@ -69,17 +69,20 @@ export class JobController {
     @Param("verb") verb: string,
   ) {
     const [to, from] =
-      ({
-        pause: ["paused", ["queued", "running"]],
-        resume: ["queued", ["paused"]],
-        cancel: ["cancelled", ["queued", "running", "paused"]],
-      } as Record<string, [string, string[]]>)[verb] ?? [];
+      (
+        {
+          pause: ["paused", ["queued", "running"]],
+          resume: ["queued", ["paused"]],
+          cancel: ["cancelled", ["queued", "running", "paused"]],
+        } as Record<string, [string, string[]]>
+      )[verb] ?? [];
     if (!to) throw new NotFoundException();
     const [rows] = await db.query(
       "UPDATE job SET status=$2, holder=NULL, lease_until=NULL WHERE id=$1 AND status = ANY($3) RETURNING id",
       [id, to, from],
     );
-    if (!rows.length) throw new ConflictException(`Cannot ${verb} this job now`);
+    if (!rows.length)
+      throw new ConflictException(`Cannot ${verb} this job now`);
     return this.one(id);
   }
 }
@@ -89,8 +92,17 @@ type Checkpoint = {
   shards: number;
   found: Record<string, S.Node["table"]>;
 };
-export type Lease = { id: string; fence: number; revision: string; channel: Mode; checkpoint: Checkpoint | null };
-export async function claim(holder: string, seconds = 10): Promise<Lease | null> {
+export type Lease = {
+  id: string;
+  fence: number;
+  revision: string;
+  channel: Mode;
+  checkpoint: Checkpoint | null;
+};
+export async function claim(
+  holder: string,
+  seconds = 10,
+): Promise<Lease | null> {
   const [rows] = await db.query(
     `UPDATE job SET status='running', fence=fence+1, holder=$1,
        lease_until=clock_timestamp() + make_interval(secs => $2)
@@ -122,20 +134,25 @@ export async function runJob(
   lease: Lease,
   between: (shard: number) => Promise<void> = async () => {},
 ) {
-  const [row] = await db.query("SELECT canonical FROM atlas WHERE revision=$1", [
-    lease.revision,
-  ]);
+  const [row] = await db.query(
+    "SELECT canonical FROM atlas WHERE revision=$1",
+    [lease.revision],
+  );
   const atlas: Atlas = JSON.parse(row.canonical);
   const cases = casesOf(atlas);
   const counts = S.newCounts();
   const first = [
     ...S.advance(atlas, lease.channel, cases, [S.root(cases)], counts).values(),
-  ].sort((a, b) => (canonicalTable(a.table) < canonicalTable(b.table) ? -1 : 1));
+  ].sort((a, b) =>
+    canonicalTable(a.table) < canonicalTable(b.table) ? -1 : 1,
+  );
   const found = new Map(Object.entries(lease.checkpoint?.found ?? {}));
   for (let i = lease.checkpoint?.shard ?? 0; i < first.length; i++) {
     let layer: Iterable<S.Node> = [first[i]];
     for (let t = 1; t < atlas.weights.length; t++) {
-      layer = [...S.advance(atlas, lease.channel, cases, layer, counts).values()];
+      layer = [
+        ...S.advance(atlas, lease.channel, cases, layer, counts).values(),
+      ];
       await new Promise((r) => setImmediate(r));
     }
     for (const n of layer) {
@@ -162,7 +179,11 @@ export async function runJob(
   const cert = certify(atlas, lease.revision, cat);
   const ok = await saveCheckpoint(
     lease,
-    { shard: first.length, shards: first.length, found: Object.fromEntries(found) },
+    {
+      shard: first.length,
+      shards: first.length,
+      found: Object.fromEntries(found),
+    },
     {
       safeVectors: cat.count,
       pureFloor: cat.best?.floor ?? null,

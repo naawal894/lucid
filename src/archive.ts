@@ -44,7 +44,9 @@ class NoteInput {
   @Matches(/^[A-Za-z0-9_-]{1,64}$/) tag!: string;
   @IsOptional() @IsInt() @Min(1) @Max(3) beat?: number;
   @IsOptional() @IsString() @Length(1, 90) text?: string;
-  @IsOptional() @IsArray() @ArrayMaxSize(256)
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(256)
   @Matches(/^[A-Za-z0-9_-]{1,64}$/, { each: true })
   seen?: string[];
 }
@@ -81,16 +83,25 @@ export class ArchiveController {
         [rev, b.key],
       );
       if (old) {
-        const same = (["world", "from", "to", "tiles", "reason"] as const).every(
-          (k) => JSON.stringify(old[k]) === JSON.stringify(b[k]),
-        );
+        const same = (
+          ["world", "from", "to", "tiles", "reason"] as const
+        ).every((k) => JSON.stringify(old[k]) === JSON.stringify(b[k]));
         if (!same) throw new ConflictException("Key names another correction");
         return { sequence: old.seq };
       }
       const [{ seq }] = await m.query(
         `INSERT INTO correction (revision, seq, world, "from", "to", tiles, author, reason, key)
          SELECT $1, coalesce(max(seq),0)+1, $2,$3,$4,$5,$6,$7,$8 FROM correction WHERE revision=$1 RETURNING seq`,
-        [rev, b.world, b.from, b.to, JSON.stringify(b.tiles), author, b.reason, b.key],
+        [
+          rev,
+          b.world,
+          b.from,
+          b.to,
+          JSON.stringify(b.tiles),
+          author,
+          b.reason,
+          b.key,
+        ],
       );
       await m.query(
         `INSERT INTO outbox (dive, version, interpretation, type, trace)
@@ -106,7 +117,9 @@ export class ArchiveController {
     const seq = whole(seqText, "seq");
     const list = await corrections(h.revision);
     if (seq > list.length)
-      throw new BadRequestException(`The archive ends at sequence ${list.length}`);
+      throw new BadRequestException(
+        `The archive ends at sequence ${list.length}`,
+      );
     const s = await this.dives.snapshot(id, h.version);
     return { h, seq, list, s, atlas: await this.atlases.get(h.revision) };
   }
@@ -181,7 +194,9 @@ export class ArchiveController {
       "SELECT version, body FROM projection WHERE dive=$1 AND interpretation=$2 AND type='score' ORDER BY version",
       [id, whole(q, "seq")],
     );
-    return rows.filter((r: { version: number }, i: number) => r.version === i + 1);
+    return rows.filter(
+      (r: { version: number }, i: number) => r.version === i + 1,
+    );
   }
   @Get("dive/:id/notes") async notes(
     @Param("id", DiveName) id: string,
@@ -216,14 +231,22 @@ export class ArchiveController {
     } else {
       if (!b.seen?.length || b.text || b.beat)
         throw new BadRequestException("remove requires the observed add tags");
-      op = { op: "remove", tag: b.tag, seen: [...new Set(b.seen)].sort(), author };
+      op = {
+        op: "remove",
+        tag: b.tag,
+        seen: [...new Set(b.seen)].sort(),
+        author,
+      };
     }
     const uid = b.tag;
     await db.query(
       "INSERT INTO note_op VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING",
       [uid, id, author, op],
     );
-    const [kept] = await db.query("SELECT dive, body FROM note_op WHERE uid=$1", [uid]);
+    const [kept] = await db.query(
+      "SELECT dive, body FROM note_op WHERE uid=$1",
+      [uid],
+    );
     const sort = (o: object) => JSON.stringify(Object.entries(o).sort());
     if (kept.dive !== id || sort(kept.body) !== sort(op))
       throw new ConflictException("That tag names another operation");

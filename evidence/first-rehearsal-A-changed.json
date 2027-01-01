@@ -1,0 +1,41 @@
+{
+  "world": "A",
+  "histories": [
+    [
+      "iris/0//_",
+      "echo/1//_"
+    ],
+    [
+      "iris/01/1/_",
+      "echo/10/0/_"
+    ]
+  ],
+  "rows": [
+    {
+      "beat": 1,
+      "iris": 1,
+      "echo": 0,
+      "position": 2,
+      "tile": "-",
+      "points": 0,
+      "accumulated": 0,
+      "fractured": false,
+      "reason": null
+    },
+    {
+      "beat": 2,
+      "iris": 1,
+      "echo": 1,
+      "position": 3,
+      "tile": "X",
+      "points": 0,
+      "accumulated": 0,
+      "fractured": true,
+      "reason": "Beat 2: tile X"
+    }
+  ],
+  "accumulated": 0,
+  "fractured": true,
+  "reason": "Beat 2: tile X",
+  "final": null
+}

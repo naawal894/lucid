@@ -1,0 +1,168 @@
+[
+  {
+    "beat": 1,
+    "edges": [
+      {
+        "world": "A",
+        "iris": "iris/0//_",
+        "echo": "echo/0//_",
+        "allowed": [
+          "00",
+          "11"
+        ]
+      },
+      {
+        "world": "B",
+        "iris": "iris/0//_",
+        "echo": "echo/0//_",
+        "allowed": [
+          "00",
+          "11"
+        ]
+      },
+      {
+        "world": "C",
+        "iris": "iris/0//_",
+        "echo": "echo/0//_",
+        "allowed": [
+          "00",
+          "11"
+        ]
+      },
+      {
+        "world": "D",
+        "iris": "iris/0//_",
+        "echo": "echo/0//_",
+        "allowed": [
+          "00",
+          "11"
+        ]
+      }
+    ],
+    "locallyAdmissible": 2,
+    "extendable": {
+      "iris/0//_": 0,
+      "echo/0//_": 0
+    },
+    "admissibleButDoomed": null
+  },
+  {
+    "beat": 2,
+    "edges": [
+      {
+        "world": "A",
+        "iris": "iris/00/0/_",
+        "echo": "echo/00/0/_",
+        "allowed": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "world": "B",
+        "iris": "iris/00/0/_",
+        "echo": "echo/01/0/_",
+        "allowed": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "world": "C",
+        "iris": "iris/01/0/_",
+        "echo": "echo/00/0/_",
+        "allowed": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "world": "D",
+        "iris": "iris/01/0/_",
+        "echo": "echo/01/0/_",
+        "allowed": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      }
+    ],
+    "locallyAdmissible": 16,
+    "extendable": {
+      "iris/00/0/_": 0,
+      "echo/00/0/_": 0,
+      "echo/01/0/_": 0,
+      "iris/01/0/_": 0
+    },
+    "admissibleButDoomed": {
+      "iris/00/0/_": 1,
+      "echo/00/0/_": 0,
+      "echo/01/0/_": 0,
+      "iris/01/0/_": 1
+    }
+  },
+  {
+    "beat": 3,
+    "edges": [
+      {
+        "world": "A",
+        "iris": "iris/000/00/_",
+        "echo": "echo/000/00/_",
+        "allowed": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "world": "B",
+        "iris": "iris/000/00/_",
+        "echo": "echo/011/00/_",
+        "allowed": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "world": "C",
+        "iris": "iris/011/00/_",
+        "echo": "echo/000/00/_",
+        "allowed": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      },
+      {
+        "world": "D",
+        "iris": "iris/011/00/_",
+        "echo": "echo/011/00/_",
+        "allowed": [
+          "00",
+          "01",
+          "10",
+          "11"
+        ]
+      }
+    ],
+    "locallyAdmissible": 16,
+    "extendable": {
+      "iris/000/00/_": 0,
+      "echo/000/00/_": 0,
+      "echo/011/00/_": 0,
+      "iris/011/00/_": 0
+    },
+    "admissibleButDoomed": null
+  }
+]

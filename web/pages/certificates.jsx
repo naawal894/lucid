@@ -13,10 +13,15 @@ export default function CertificatesPage() {
   const revision = useSelector((s) => s.atlas.revision);
   const { mode, underwater } = useSelector((s) => s.lab);
   const all = useLoad(
-    () => revision && api(`/api/atlases/${revision}/compare?underwater=${underwater ? 1 : 0}`),
+    () =>
+      revision &&
+      api(`/api/atlases/${revision}/compare?underwater=${underwater ? 1 : 0}`),
     [revision, underwater],
   );
-  const hats = useLoad(() => revision && api(`/api/atlases/${revision}/independent?mode=${mode}`), [revision, mode]);
+  const hats = useLoad(
+    () => revision && api(`/api/atlases/${revision}/independent?mode=${mode}`),
+    [revision, mode],
+  );
   const c = all.data?.modes.find((m) => m.mode === mode)?.certificate;
   return (
     <>
@@ -26,18 +31,32 @@ export default function CertificatesPage() {
       {all.data && (
         <>
           <p>
-            {all.data.recommended
-              ? <>Recommended: <strong>{modeName[all.data.recommended]}</strong>. </>
-              : "No mode has a safe policy. "}
+            {all.data.recommended ? (
+              <>
+                Recommended: <strong>{modeName[all.data.recommended]}</strong>
+                .{" "}
+              </>
+            ) : (
+              "No mode has a safe policy. "
+            )}
             {all.data.keeper.blocked.length
               ? `World ${all.data.keeper.blocked.join(", ")} has no intact path even for the keeper.`
               : `A keeper who knew the world could guarantee ${all.data.keeper.floor}.`}
           </p>
-          <div className="scroll" tabIndex={0} role="region" aria-label="Guarantees by mode">
+          <div
+            className="scroll"
+            tabIndex={0}
+            role="region"
+            aria-label="Guarantees by mode"
+          >
             <table>
               <thead>
                 <tr>
-                  <th>Line</th><th>Safe vectors</th><th>Best single policy</th><th>Best shared lottery</th><th>Gain over silence</th>
+                  <th>Line</th>
+                  <th>Safe vectors</th>
+                  <th>Best single policy</th>
+                  <th>Best shared lottery</th>
+                  <th>Gain over silence</th>
                 </tr>
               </thead>
               <tbody>
@@ -61,10 +80,15 @@ export default function CertificatesPage() {
           <p>
             The lottery below gives every world at least {c.value} on average.
             If instead the world were drawn with the weights in the last column,
-            no safe policy could average more than {c.upperBound}. The two bounds
-            meet, so nothing better exists.
+            no safe policy could average more than {c.upperBound}. The two
+            bounds meet, so nothing better exists.
           </p>
-          <div className="scroll" tabIndex={0} role="region" aria-label="Lottery certificate">
+          <div
+            className="scroll"
+            tabIndex={0}
+            role="region"
+            aria-label="Lottery certificate"
+          >
             <table>
               <thead>
                 <tr>
@@ -95,12 +119,17 @@ export default function CertificatesPage() {
               </tbody>
             </table>
           </div>
-          <Download name={`certificate-${mode}${underwater ? "-underwater" : ""}`} data={c}>
+          <Download
+            name={`certificate-${mode}${underwater ? "-underwater" : ""}`}
+            data={c}
+          >
             Download certificate
           </Download>
           <p>
             Check it outside this service:{" "}
-            <code className="wrap">node checker/verify-certificate.cjs atlas.json certificate.json</code>
+            <code className="wrap">
+              node checker/verify-certificate.cjs atlas.json certificate.json
+            </code>
           </p>
         </>
       )}
@@ -110,8 +139,9 @@ export default function CertificatesPage() {
           <ul className="list">
             {hats.data.map((h) => (
               <li key={h.case}>
-                {h.case}: shared draw gives {h.shared}. Separate draws fail with
-                probability {h.failureProbability}
+                {h.case}: a shared draw averages {h.shared}. Separate draws
+                average {h.eligiblePoints} and fail with probability{" "}
+                {h.failureProbability}
                 {h.example ? ` (${h.example})` : ""}.
               </li>
             ))}

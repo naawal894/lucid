@@ -1,5 +1,10 @@
 import { HttpException, Injectable } from "@nestjs/common";
-import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
+import {
+  isMainThread,
+  parentPort,
+  Worker,
+  workerData,
+} from "node:worker_threads";
 import { Atlas, Mode } from "./domain/atlas";
 import { analyse, compare, independentDraw } from "./domain/guarantee";
 import { casesOf } from "./domain/rules";

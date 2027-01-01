@@ -1,0 +1,76 @@
+{
+  "plans": [
+    {
+      "world": "A",
+      "best": {
+        "score": 2,
+        "trace": [
+          {
+            "iris": 0,
+            "echo": 0
+          },
+          {
+            "iris": 0,
+            "echo": 0
+          }
+        ]
+      }
+    },
+    {
+      "world": "B",
+      "best": {
+        "score": 2,
+        "trace": [
+          {
+            "iris": 1,
+            "echo": 0
+          },
+          {
+            "iris": 1,
+            "echo": 0
+          }
+        ]
+      }
+    }
+  ],
+  "blocked": [],
+  "floor": 2,
+  "violations": {
+    "silent": {
+      "history": "iris/0//_",
+      "beat": 1,
+      "first": {
+        "world": "A",
+        "bit": 0
+      },
+      "second": {
+        "world": "B",
+        "bit": 1
+      }
+    },
+    "iris": {
+      "history": "iris/0//_",
+      "beat": 1,
+      "first": {
+        "world": "A",
+        "bit": 0
+      },
+      "second": {
+        "world": "B",
+        "bit": 1
+      }
+    },
+    "echo": {
+      "history": "iris/0//_",
+      "beat": 1,
+      "first": {
+        "world": "A",
+        "bit": 0
+      },
+      "second": {
+        "world": "B",
+        "bit": 1
+      }
+    }
+  }
+}

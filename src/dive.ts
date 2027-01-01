@@ -75,7 +75,8 @@ export class Command {
   @IsOptional() @Matches(/^[A-Z]$/) world?: string;
   @IsOptional() @IsIn(["silent", "iris", "echo"]) channel?: Mode;
   @IsOptional() @Matches(/^[a-f0-9]{64}$/) atlas?: string;
-  @IsOptional() @IsIn(["rehearsal", "official"]) kind?: "rehearsal" | "official";
+  @IsOptional() @IsIn(["rehearsal", "official"]) kind?:
+    "rehearsal" | "official";
   @IsOptional() @IsInt() @Min(0) testTicket?: number;
   @IsOptional() @Matches(/^[a-z0-9-]{1,40}$/) parent?: string;
   @IsOptional() @IsIn(["iris", "echo"]) seat?: Seat;
@@ -177,7 +178,12 @@ export class DiveService {
     if (cert && h.draw) {
       const table = cert.entries[h.draw.entry].table;
       ctx.table = table;
-      ctx.draw = { ...h.draw, guarantee: cert.value, allocation: intervals(cert), assignment: table };
+      ctx.draw = {
+        ...h.draw,
+        guarantee: cert.value,
+        allocation: intervals(cert),
+        assignment: table,
+      };
     }
     return ctx;
   }
@@ -206,7 +212,12 @@ export class DiveService {
     if (q.beat !== undefined) {
       const open = Math.min(s.trace.length + 1, ctx.atlas.weights.length);
       const beat = whole(q.beat, "beat", 1, open);
-      s = { ...s, phase: "Dreaming", trace: s.trace.slice(0, beat - 1), pending: {} };
+      s = {
+        ...s,
+        phase: "Dreaming",
+        trace: s.trace.slice(0, beat - 1),
+        pending: {},
+      };
       return project(ctx, s, seen, true);
     }
     const original = q.original === "1" || q.as !== undefined;
@@ -224,11 +235,21 @@ export class DiveService {
     if (c.action === "open") {
       await this.atlases.get(revision);
       if (c.kind === "official") {
-        certificate = await this.atlases.certificate(revision, c.channel ?? "silent");
+        certificate = await this.atlases.certificate(
+          revision,
+          c.channel ?? "silent",
+        );
         if (!certificate)
-          throw new ConflictException("No safe policy: an official dive is impossible");
+          throw new ConflictException(
+            "No safe policy: an official dive is impossible",
+          );
         if (c.testTicket !== undefined)
-          whole(c.testTicket, "testTicket", 0, certificate.body.totalTickets - 1);
+          whole(
+            c.testTicket,
+            "testTicket",
+            0,
+            certificate.body.totalTickets - 1,
+          );
       } else if (c.testTicket !== undefined)
         throw new BadRequestException("testTicket applies to official dives");
     }
@@ -247,7 +268,9 @@ export class DiveService {
         );
         if (old) {
           if (old.meaning !== meaning)
-            throw new ConflictException("This key already names another command");
+            throw new ConflictException(
+              "This key already names another command",
+            );
           return { response: old.response, replayed: true };
         }
         const h = await this.head(id, m);
@@ -274,7 +297,8 @@ export class DiveService {
         try {
           after = decide(atlas, before, decision, actor, table);
         } catch (e) {
-          if (e instanceof Refusal) throw new HttpException(e.message, e.status);
+          if (e instanceof Refusal)
+            throw new HttpException(e.message, e.status);
           throw e;
         }
         let draw: Draw | null = null;
@@ -304,14 +328,28 @@ export class DiveService {
           await m.query(
             `INSERT INTO dive (id, revision, world, channel, kind, phase, version, certificate, draw, parent)
              VALUES ($1,$2,$3,$4,$5,$6,1,$7,$8,$9)`,
-            [id, revision, after.world, after.channel, after.kind, after.phase,
-             certificate?.id ?? null, draw, c.parent ?? null],
+            [
+              id,
+              revision,
+              after.world,
+              after.channel,
+              after.kind,
+              after.phase,
+              certificate?.id ?? null,
+              draw,
+              c.parent ?? null,
+            ],
           );
         } else
           await m.query(
             `UPDATE dive SET phase=$2, version=$3,
              waiting_since = CASE WHEN $4 THEN clock_timestamp() END WHERE id=$1`,
-            [id, after.phase, after.version, Object.keys(after.pending).length === 1],
+            [
+              id,
+              after.phase,
+              after.version,
+              Object.keys(after.pending).length === 1,
+            ],
           );
         await m.query(
           "INSERT INTO decision (dive, version, actor, key, command, snapshot) VALUES ($1,$2,$3,$4,$5,$6)",
@@ -319,15 +357,36 @@ export class DiveService {
         );
         if (c.action === "choose")
           await m.query("INSERT INTO choice VALUES ($1,$2,$3,$4,$5)", [
-            id, c.beat, c.seat, c.bit, after.version,
+            id,
+            c.beat,
+            c.seat,
+            c.bit,
+            after.version,
           ]);
         // A guide's receipt is the same whether it arrived first or second.
         const response =
           c.action === "choose"
-            ? { dive: id, action: "choose", seat: c.seat, beat: c.beat, bit: c.bit, status: "sealed" }
-            : { dive: id, action: c.action, version: after.version, phase: after.phase, ...(draw ? { draw } : {}) };
+            ? {
+                dive: id,
+                action: "choose",
+                seat: c.seat,
+                beat: c.beat,
+                bit: c.bit,
+                status: "sealed",
+              }
+            : {
+                dive: id,
+                action: c.action,
+                version: after.version,
+                phase: after.phase,
+                ...(draw ? { draw } : {}),
+              };
         await m.query("INSERT INTO receipt VALUES ($1,$2,$3,$4,$5)", [
-          id, actor, key, meaning, response,
+          id,
+          actor,
+          key,
+          meaning,
+          response,
         ]);
         const trace = traceparent();
         await m.query(
@@ -474,7 +533,9 @@ export class DiveController {
         throw new BadRequestException(`entries[${i}].policy is a table`);
       const r = evaluate(atlas, e.policy, b.channel);
       if (!r.safe)
-        throw new BadRequestException(`entries[${i}] is not safe in every world`);
+        throw new BadRequestException(
+          `entries[${i}] is not safe in every world`,
+        );
       return { n, scores: r.scores };
     });
     const total = rows.reduce((s, r) => s + r.n, 0);

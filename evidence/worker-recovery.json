@@ -1,0 +1,27 @@
+{
+ "crashes": [
+  {
+   "point": "consumer-after-commit",
+   "worker": "loom-2",
+   "oldPid": 18368,
+   "newPid": 20088
+  },
+  {
+   "point": "relay-after-send",
+   "worker": "loom-2",
+   "oldPid": 20088,
+   "newPid": 16328
+  }
+ ],
+ "rows": [
+  {
+   "dive": "crash-42",
+   "results": 1
+  },
+  {
+   "dive": "crash-43",
+   "results": 1
+  }
+ ],
+ "pendingAfter": 0
+}

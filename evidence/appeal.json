@@ -1,0 +1,210 @@
+{
+ "dive": "appeal-41",
+ "corrections": [
+  {
+   "seq": 1,
+   "world": "D",
+   "from": 1,
+   "to": 3,
+   "tiles": [
+    "-++-",
+    "+--+"
+   ],
+   "author": "keeper",
+   "reason": "Printed from another street",
+   "at": "2027-01-01T10:24:24.936Z"
+  },
+  {
+   "seq": 2,
+   "world": "D",
+   "from": 2,
+   "to": 4,
+   "tiles": [
+    "-++-",
+    "+--+"
+   ],
+   "author": "keeper",
+   "reason": "Printed from another street",
+   "at": "2027-01-01T10:24:24.942Z"
+  }
+ ],
+ "interpretations": [
+  {
+   "sequence": 2,
+   "fractured": true,
+   "reason": "Beats 1 and 2: two consecutive minus results",
+   "final": null,
+   "rows": [
+    {
+     "beat": 1,
+     "iris": 0,
+     "echo": 0,
+     "position": 0,
+     "tile": "-",
+     "points": 0,
+     "accumulated": 0,
+     "fractured": false,
+     "reason": null,
+     "fullTile": "-++-",
+     "source": {
+      "sequence": 1,
+      "from": 1,
+      "to": 3
+     }
+    },
+    {
+     "beat": 2,
+     "iris": 0,
+     "echo": 0,
+     "position": 0,
+     "tile": "-",
+     "points": 0,
+     "accumulated": 0,
+     "fractured": true,
+     "reason": "Beats 1 and 2: two consecutive minus results",
+     "fullTile": "-++-",
+     "source": {
+      "sequence": 2,
+      "from": 2,
+      "to": 4
+     }
+    },
+    {
+     "beat": 3,
+     "iris": 1,
+     "echo": 0,
+     "position": 2,
+     "tile": "-",
+     "points": 0,
+     "accumulated": 0,
+     "fractured": true,
+     "reason": "Beats 1 and 2: two consecutive minus results",
+     "fullTile": "+--+",
+     "source": {
+      "sequence": 2,
+      "from": 2,
+      "to": 4
+     }
+    }
+   ]
+  },
+  {
+   "sequence": 0,
+   "fractured": false,
+   "reason": null,
+   "final": 9,
+   "rows": [
+    {
+     "beat": 1,
+     "iris": 0,
+     "echo": 0,
+     "position": 0,
+     "tile": "+",
+     "points": 1,
+     "accumulated": 1,
+     "fractured": false,
+     "reason": null,
+     "fullTile": "+XX+",
+     "source": {
+      "sequence": 0,
+      "from": 1,
+      "to": 2
+     }
+    },
+    {
+     "beat": 2,
+     "iris": 0,
+     "echo": 0,
+     "position": 0,
+     "tile": "+",
+     "points": 2,
+     "accumulated": 3,
+     "fractured": false,
+     "reason": null,
+     "fullTile": "++-+",
+     "source": {
+      "sequence": 0,
+      "from": 2,
+      "to": 3
+     }
+    },
+    {
+     "beat": 3,
+     "iris": 1,
+     "echo": 0,
+     "position": 2,
+     "tile": "+",
+     "points": 6,
+     "accumulated": 9,
+     "fractured": false,
+     "reason": null,
+     "fullTile": "-++-",
+     "source": {
+      "sequence": 0,
+      "from": 3,
+      "to": 4
+     }
+    }
+   ]
+  },
+  {
+   "sequence": 1,
+   "fractured": false,
+   "reason": null,
+   "final": 8,
+   "rows": [
+    {
+     "beat": 1,
+     "iris": 0,
+     "echo": 0,
+     "position": 0,
+     "tile": "-",
+     "points": 0,
+     "accumulated": 0,
+     "fractured": false,
+     "reason": null,
+     "fullTile": "-++-",
+     "source": {
+      "sequence": 1,
+      "from": 1,
+      "to": 3
+     }
+    },
+    {
+     "beat": 2,
+     "iris": 0,
+     "echo": 0,
+     "position": 0,
+     "tile": "+",
+     "points": 2,
+     "accumulated": 2,
+     "fractured": false,
+     "reason": null,
+     "fullTile": "+--+",
+     "source": {
+      "sequence": 1,
+      "from": 1,
+      "to": 3
+     }
+    },
+    {
+     "beat": 3,
+     "iris": 1,
+     "echo": 0,
+     "position": 2,
+     "tile": "+",
+     "points": 6,
+     "accumulated": 8,
+     "fractured": false,
+     "reason": null,
+     "fullTile": "-++-",
+     "source": {
+      "sequence": 0,
+      "from": 3,
+      "to": 4
+     }
+    }
+   ]
+  }
+ ]
+}

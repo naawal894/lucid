@@ -1,0 +1,54 @@
+{
+  "title": "Generated atlas 10",
+  "weights": [
+    7,
+    6
+  ],
+  "sendAfter": 1,
+  "worlds": [
+    {
+      "id": "A",
+      "place": "Seed 10 street 1",
+      "iris": "11",
+      "echo": "11",
+      "link": "clear",
+      "tiles": [
+        "++++",
+        "XX++"
+      ]
+    },
+    {
+      "id": "B",
+      "place": "Seed 10 street 2",
+      "iris": "11",
+      "echo": "11",
+      "link": "clear",
+      "tiles": [
+        "X++-",
+        "-+++"
+      ]
+    },
+    {
+      "id": "C",
+      "place": "Seed 10 street 3",
+      "iris": "11",
+      "echo": "01",
+      "link": "lost",
+      "tiles": [
+        "++++",
+        "+-++"
+      ]
+    },
+    {
+      "id": "D",
+      "place": "Seed 10 street 4",
+      "iris": "11",
+      "echo": "00",
+      "link": "clear",
+      "tiles": [
+        "+--+",
+        "XXXX"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,739 @@
+{
+  "title": "The Rooms Below the Tide",
+  "revision": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+  "keeper": {
+    "plans": [
+      {
+        "world": "K",
+        "best": {
+          "score": 10,
+          "trace": [
+            {
+              "iris": 0,
+              "echo": 0
+            },
+            {
+              "iris": 0,
+              "echo": 1
+            },
+            {
+              "iris": 0,
+              "echo": 0
+            }
+          ]
+        }
+      },
+      {
+        "world": "L",
+        "best": {
+          "score": 10,
+          "trace": [
+            {
+              "iris": 0,
+              "echo": 0
+            },
+            {
+              "iris": 0,
+              "echo": 0
+            },
+            {
+              "iris": 0,
+              "echo": 1
+            }
+          ]
+        }
+      },
+      {
+        "world": "M",
+        "best": {
+          "score": 10,
+          "trace": [
+            {
+              "iris": 0,
+              "echo": 0
+            },
+            {
+              "iris": 0,
+              "echo": 0
+            },
+            {
+              "iris": 0,
+              "echo": 1
+            }
+          ]
+        }
+      },
+      {
+        "world": "N",
+        "best": {
+          "score": 10,
+          "trace": [
+            {
+              "iris": 0,
+              "echo": 0
+            },
+            {
+              "iris": 0,
+              "echo": 0
+            },
+            {
+              "iris": 0,
+              "echo": 0
+            }
+          ]
+        }
+      },
+      {
+        "world": "P",
+        "best": {
+          "score": 10,
+          "trace": [
+            {
+              "iris": 0,
+              "echo": 0
+            },
+            {
+              "iris": 0,
+              "echo": 0
+            },
+            {
+              "iris": 0,
+              "echo": 1
+            }
+          ]
+        }
+      },
+      {
+        "world": "Q",
+        "best": {
+          "score": 10,
+          "trace": [
+            {
+              "iris": 0,
+              "echo": 0
+            },
+            {
+              "iris": 0,
+              "echo": 1
+            },
+            {
+              "iris": 0,
+              "echo": 0
+            }
+          ]
+        }
+      },
+      {
+        "world": "R",
+        "best": {
+          "score": 10,
+          "trace": [
+            {
+              "iris": 0,
+              "echo": 0
+            },
+            {
+              "iris": 0,
+              "echo": 0
+            },
+            {
+              "iris": 0,
+              "echo": 0
+            }
+          ]
+        }
+      }
+    ],
+    "blocked": [],
+    "floor": 10,
+    "violations": {
+      "silent": {
+        "history": "echo/10/0/_",
+        "beat": 2,
+        "first": {
+          "world": "K",
+          "bit": 1
+        },
+        "second": {
+          "world": "M",
+          "bit": 0
+        }
+      },
+      "iris": {
+        "history": "echo/10/0/0",
+        "beat": 2,
+        "first": {
+          "world": "K",
+          "bit": 1
+        },
+        "second": {
+          "world": "M",
+          "bit": 0
+        }
+      },
+      "echo": {
+        "history": "echo/10/0/_",
+        "beat": 2,
+        "first": {
+          "world": "K",
+          "bit": 1
+        },
+        "second": {
+          "world": "M",
+          "bit": 0
+        }
+      }
+    }
+  },
+  "underwater": false,
+  "modes": [
+    {
+      "mode": "silent",
+      "safeVectors": 174,
+      "pureFloor": 5,
+      "value": "25/3",
+      "certificate": {
+        "format": "lucid-certificate/1",
+        "revision": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+        "title": "The Rooms Below the Tide",
+        "mode": "silent",
+        "underwater": false,
+        "weights": [
+          2,
+          5,
+          3
+        ],
+        "cases": [
+          {
+            "id": "K",
+            "world": "K",
+            "link": "clear"
+          },
+          {
+            "id": "L",
+            "world": "L",
+            "link": "lost"
+          },
+          {
+            "id": "M",
+            "world": "M",
+            "link": "clear"
+          },
+          {
+            "id": "N",
+            "world": "N",
+            "link": "clear"
+          },
+          {
+            "id": "P",
+            "world": "P",
+            "link": "lost"
+          },
+          {
+            "id": "Q",
+            "world": "Q",
+            "link": "clear"
+          },
+          {
+            "id": "R",
+            "world": "R",
+            "link": "lost"
+          }
+        ],
+        "entries": [
+          {
+            "tickets": 2,
+            "probability": "2/9",
+            "scores": [
+              10,
+              7,
+              5,
+              10,
+              10,
+              10,
+              10
+            ],
+            "table": {
+              "iris/0//_": 0,
+              "echo/1//_": 0,
+              "echo/0//_": 0,
+              "iris/1//_": 0,
+              "iris/00/0/_": 1,
+              "echo/10/0/_": 0,
+              "echo/01/0/_": 1,
+              "iris/11/0/_": 1,
+              "iris/10/0/_": 0,
+              "echo/00/0/_": 0,
+              "iris/001/01/_": 0,
+              "echo/101/00/_": 1,
+              "echo/010/01/_": 0,
+              "iris/110/01/_": 0,
+              "iris/101/00/_": 1,
+              "echo/001/00/_": 0
+            }
+          },
+          {
+            "tickets": 3,
+            "probability": "1/3",
+            "scores": [
+              5,
+              7,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "table": {
+              "iris/0//_": 0,
+              "echo/1//_": 0,
+              "echo/0//_": 0,
+              "iris/1//_": 0,
+              "iris/00/0/_": 1,
+              "echo/10/0/_": 1,
+              "echo/01/0/_": 1,
+              "iris/11/0/_": 1,
+              "iris/10/0/_": 0,
+              "echo/00/0/_": 0,
+              "iris/001/01/_": 0,
+              "echo/101/01/_": 1,
+              "echo/010/01/_": 0,
+              "iris/110/01/_": 0,
+              "iris/101/00/_": 1,
+              "echo/001/00/_": 0
+            }
+          },
+          {
+            "tickets": 3,
+            "probability": "1/3",
+            "scores": [
+              10,
+              10,
+              10,
+              5,
+              10,
+              10,
+              7
+            ],
+            "table": {
+              "iris/0//_": 0,
+              "echo/1//_": 0,
+              "echo/0//_": 0,
+              "iris/1//_": 0,
+              "iris/00/0/_": 1,
+              "echo/10/0/_": 0,
+              "echo/01/0/_": 1,
+              "iris/11/0/_": 0,
+              "iris/10/0/_": 0,
+              "echo/00/0/_": 0,
+              "iris/001/01/_": 0,
+              "echo/101/00/_": 0,
+              "echo/010/01/_": 1,
+              "iris/110/00/_": 1,
+              "iris/101/00/_": 1,
+              "echo/001/00/_": 0
+            }
+          },
+          {
+            "tickets": 1,
+            "probability": "1/9",
+            "scores": [
+              10,
+              10,
+              5,
+              10,
+              10,
+              10,
+              7
+            ],
+            "table": {
+              "iris/0//_": 0,
+              "echo/1//_": 0,
+              "echo/0//_": 0,
+              "iris/1//_": 0,
+              "iris/00/0/_": 1,
+              "echo/10/0/_": 0,
+              "echo/01/0/_": 1,
+              "iris/11/0/_": 1,
+              "iris/10/0/_": 0,
+              "echo/00/0/_": 0,
+              "iris/001/01/_": 0,
+              "echo/101/00/_": 0,
+              "echo/010/01/_": 1,
+              "iris/110/01/_": 1,
+              "iris/101/00/_": 1,
+              "echo/001/00/_": 0
+            }
+          }
+        ],
+        "totalTickets": 9,
+        "expected": {
+          "K": "25/3",
+          "L": "25/3",
+          "M": "25/3",
+          "N": "25/3",
+          "P": "10",
+          "Q": "10",
+          "R": "26/3"
+        },
+        "value": "25/3",
+        "worldDistribution": {
+          "K": "1/3",
+          "L": "0",
+          "M": "1/3",
+          "N": "1/3",
+          "P": "0",
+          "Q": "0",
+          "R": "0"
+        },
+        "upperBound": "25/3",
+        "tight": [
+          "K",
+          "L",
+          "M",
+          "N"
+        ],
+        "coverage": {
+          "safeVectors": 174,
+          "method": "layered exact search; the checker repeats an independent search"
+        }
+      },
+      "counts": {
+        "visited": 4695,
+        "fractured": 1189,
+        "merged": 555,
+        "completed": 174
+      },
+      "milliseconds": 17.21,
+      "heapMiB": 6.6,
+      "gainOverSilence": "0"
+    },
+    {
+      "mode": "iris",
+      "safeVectors": 364,
+      "pureFloor": 7,
+      "value": "17/2",
+      "certificate": {
+        "format": "lucid-certificate/1",
+        "revision": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+        "title": "The Rooms Below the Tide",
+        "mode": "iris",
+        "underwater": false,
+        "weights": [
+          2,
+          5,
+          3
+        ],
+        "cases": [
+          {
+            "id": "K",
+            "world": "K",
+            "link": "clear"
+          },
+          {
+            "id": "L",
+            "world": "L",
+            "link": "lost"
+          },
+          {
+            "id": "M",
+            "world": "M",
+            "link": "clear"
+          },
+          {
+            "id": "N",
+            "world": "N",
+            "link": "clear"
+          },
+          {
+            "id": "P",
+            "world": "P",
+            "link": "lost"
+          },
+          {
+            "id": "Q",
+            "world": "Q",
+            "link": "clear"
+          },
+          {
+            "id": "R",
+            "world": "R",
+            "link": "lost"
+          }
+        ],
+        "entries": [
+          {
+            "tickets": 1,
+            "probability": "1/2",
+            "scores": [
+              10,
+              7,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "table": {
+              "iris/0//_": 0,
+              "echo/1//_": 0,
+              "echo/0//_": 0,
+              "iris/1//_": 0,
+              "iris/00/0/_": 1,
+              "echo/10/0/0": 0,
+              "echo/01/0/?": 1,
+              "iris/11/0/_": 0,
+              "echo/01/0/0": 0,
+              "iris/10/0/_": 0,
+              "echo/00/0/?": 0,
+              "echo/00/0/0": 0,
+              "iris/001/01/_": 0,
+              "echo/101/00/0": 1,
+              "echo/010/01/?": 0,
+              "iris/110/00/_": 0,
+              "echo/010/00/0": 0,
+              "iris/101/00/_": 1,
+              "echo/001/00/?": 0,
+              "echo/001/00/0": 0
+            }
+          },
+          {
+            "tickets": 1,
+            "probability": "1/2",
+            "scores": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              7
+            ],
+            "table": {
+              "iris/0//_": 0,
+              "echo/1//_": 0,
+              "echo/0//_": 0,
+              "iris/1//_": 0,
+              "iris/00/0/_": 1,
+              "echo/10/0/0": 0,
+              "echo/01/0/?": 1,
+              "iris/11/0/_": 0,
+              "echo/01/0/0": 0,
+              "iris/10/0/_": 0,
+              "echo/00/0/?": 0,
+              "echo/00/0/0": 0,
+              "iris/001/01/_": 0,
+              "echo/101/00/0": 1,
+              "echo/010/01/?": 1,
+              "iris/110/00/_": 0,
+              "echo/010/00/0": 0,
+              "iris/101/00/_": 1,
+              "echo/001/00/?": 0,
+              "echo/001/00/0": 0
+            }
+          }
+        ],
+        "totalTickets": 2,
+        "expected": {
+          "K": "10",
+          "L": "17/2",
+          "M": "10",
+          "N": "10",
+          "P": "10",
+          "Q": "10",
+          "R": "17/2"
+        },
+        "value": "17/2",
+        "worldDistribution": {
+          "K": "0",
+          "L": "1/2",
+          "M": "0",
+          "N": "0",
+          "P": "0",
+          "Q": "0",
+          "R": "1/2"
+        },
+        "upperBound": "17/2",
+        "tight": [
+          "L",
+          "R"
+        ],
+        "coverage": {
+          "safeVectors": 364,
+          "method": "layered exact search; the checker repeats an independent search"
+        }
+      },
+      "counts": {
+        "visited": 58945,
+        "fractured": 14298,
+        "merged": 15826,
+        "completed": 364
+      },
+      "milliseconds": 201.7,
+      "heapMiB": 9.4,
+      "gainOverSilence": "1/6"
+    },
+    {
+      "mode": "echo",
+      "safeVectors": 364,
+      "pureFloor": 7,
+      "value": "17/2",
+      "certificate": {
+        "format": "lucid-certificate/1",
+        "revision": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+        "title": "The Rooms Below the Tide",
+        "mode": "echo",
+        "underwater": false,
+        "weights": [
+          2,
+          5,
+          3
+        ],
+        "cases": [
+          {
+            "id": "K",
+            "world": "K",
+            "link": "clear"
+          },
+          {
+            "id": "L",
+            "world": "L",
+            "link": "lost"
+          },
+          {
+            "id": "M",
+            "world": "M",
+            "link": "clear"
+          },
+          {
+            "id": "N",
+            "world": "N",
+            "link": "clear"
+          },
+          {
+            "id": "P",
+            "world": "P",
+            "link": "lost"
+          },
+          {
+            "id": "Q",
+            "world": "Q",
+            "link": "clear"
+          },
+          {
+            "id": "R",
+            "world": "R",
+            "link": "lost"
+          }
+        ],
+        "entries": [
+          {
+            "tickets": 1,
+            "probability": "1/2",
+            "scores": [
+              10,
+              7,
+              10,
+              10,
+              10,
+              10,
+              10
+            ],
+            "table": {
+              "iris/0//_": 0,
+              "echo/1//_": 0,
+              "echo/0//_": 0,
+              "iris/1//_": 0,
+              "iris/00/0/0": 1,
+              "echo/10/0/_": 0,
+              "iris/00/0/?": 0,
+              "echo/01/0/_": 0,
+              "iris/11/0/0": 0,
+              "iris/10/0/?": 0,
+              "echo/00/0/_": 0,
+              "iris/001/01/0": 0,
+              "echo/101/00/_": 1,
+              "iris/001/00/?": 0,
+              "echo/010/00/_": 0,
+              "iris/110/00/0": 0,
+              "iris/101/00/?": 1,
+              "echo/001/00/_": 0
+            }
+          },
+          {
+            "tickets": 1,
+            "probability": "1/2",
+            "scores": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              10,
+              7
+            ],
+            "table": {
+              "iris/0//_": 0,
+              "echo/1//_": 0,
+              "echo/0//_": 0,
+              "iris/1//_": 0,
+              "iris/00/0/0": 1,
+              "echo/10/0/_": 0,
+              "iris/00/0/?": 0,
+              "echo/01/0/_": 0,
+              "iris/11/0/0": 0,
+              "iris/10/0/?": 0,
+              "echo/00/0/_": 0,
+              "iris/001/01/0": 0,
+              "echo/101/00/_": 1,
+              "iris/001/00/?": 1,
+              "echo/010/00/_": 0,
+              "iris/110/00/0": 0,
+              "iris/101/00/?": 1,
+              "echo/001/00/_": 0
+            }
+          }
+        ],
+        "totalTickets": 2,
+        "expected": {
+          "K": "10",
+          "L": "17/2",
+          "M": "10",
+          "N": "10",
+          "P": "10",
+          "Q": "10",
+          "R": "17/2"
+        },
+        "value": "17/2",
+        "worldDistribution": {
+          "K": "0",
+          "L": "1/2",
+          "M": "0",
+          "N": "0",
+          "P": "0",
+          "Q": "0",
+          "R": "1/2"
+        },
+        "upperBound": "17/2",
+        "tight": [
+          "L",
+          "R"
+        ],
+        "coverage": {
+          "safeVectors": 364,
+          "method": "layered exact search; the checker repeats an independent search"
+        }
+      },
+      "counts": {
+        "visited": 51681,
+        "fractured": 13954,
+        "merged": 11438,
+        "completed": 364
+      },
+      "milliseconds": 148.73,
+      "heapMiB": 17.8,
+      "gainOverSilence": "1/6"
+    }
+  ],
+  "recommended": "iris"
+}

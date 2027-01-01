@@ -4,7 +4,17 @@ import { Link, useParams } from "react-router-dom";
 import { api } from "../api";
 import { actions } from "../store";
 import * as offline from "../offline";
-import { Cues, Download, Field, messageText, modeName, Pick, Status, Trace, useLoad } from "../parts";
+import {
+  Cues,
+  Download,
+  Field,
+  messageText,
+  modeName,
+  Pick,
+  Status,
+  Trace,
+  useLoad,
+} from "../parts";
 
 export default function ArchivePage() {
   const { id } = useParams();
@@ -21,7 +31,8 @@ function Index() {
       <ul className="list">
         {shown?.map((d) => (
           <li key={d.id}>
-            <Link to={`/archive/${d.id}`}>{d.id}</Link> {d.title}, world {d.world}, {d.kind}
+            <Link to={`/archive/${d.id}`}>{d.id}</Link> {d.title}, world{" "}
+            {d.world}, {d.kind}
           </li>
         ))}
       </ul>
@@ -31,7 +42,12 @@ function Index() {
 function Record({ id }) {
   const role = useSelector((s) => s.session.role);
   const record = useLoad(
-    () => Promise.all([api(`/api/dive/${id}`), api(`/api/dive/${id}/events`), api(`/api/dive/${id}/draw`)]),
+    () =>
+      Promise.all([
+        api(`/api/dive/${id}`),
+        api(`/api/dive/${id}/events`),
+        api(`/api/dive/${id}/draw`),
+      ]),
     [id],
   );
   if (!record.data) return <Status of={record} />;
@@ -43,8 +59,14 @@ function Record({ id }) {
       </p>
       <h1>{view.place}</h1>
       <p>
-        {view.title}, world {view.world}. {modeName[view.channel]}, line {view.link}.{" "}
-        {view.kind}.{view.parent && <> Follows <Link to={`/archive/${view.parent}`}>{view.parent}</Link>.</>}
+        {view.title}, world {view.world}. {modeName[view.channel]}, line{" "}
+        {view.link}. {view.kind === "official" ? "Official dive" : "Rehearsal"}.
+        {view.parent && (
+          <>
+            {" "}
+            Follows <Link to={`/archive/${view.parent}`}>{view.parent}</Link>.
+          </>
+        )}
       </p>
       <Replay view={view} />
       {draw.draw && <Draw d={draw} view={view} />}
@@ -83,11 +105,29 @@ function Replay({ view }) {
     <section>
       <h2>Replay</h2>
       <div className="row" role="group" aria-label="Replay controls">
-        <button disabled={frame <= 1} onClick={() => set({ frame: frame - 1, playing: false })}>Previous beat</button>
-        <button onClick={() => set(playing ? { playing: false } : { playing: true, frame: frame >= last ? 1 : frame })}>
+        <button
+          disabled={frame <= 1}
+          onClick={() => set({ frame: frame - 1, playing: false })}
+        >
+          Previous beat
+        </button>
+        <button
+          onClick={() =>
+            set(
+              playing
+                ? { playing: false }
+                : { playing: true, frame: frame >= last ? 1 : frame },
+            )
+          }
+        >
           {playing ? "Pause" : "Play"}
         </button>
-        <button disabled={frame >= last} onClick={() => set({ frame: frame + 1, playing: false })}>Next beat</button>
+        <button
+          disabled={frame >= last}
+          onClick={() => set({ frame: frame + 1, playing: false })}
+        >
+          Next beat
+        </button>
         <span role="status">
           Beat {frame} of {last}
         </span>
@@ -115,13 +155,15 @@ function Draw({ d, view }) {
     <section>
       <h2>The draw</h2>
       <p>
-        Ticket {d.draw.ticket} of {d.draw.totalTickets} fell in [{d.draw.interval.from},{" "}
-        {d.draw.interval.to}), which is entry {d.draw.entry + 1}. Source: {d.draw.source}.
+        Ticket {d.draw.ticket} of {d.draw.totalTickets} fell in [
+        {d.draw.interval.from}, {d.draw.interval.to}), which is entry{" "}
+        {d.draw.entry + 1}. Source: {d.draw.source}.
       </p>
       <p>
-        This world’s expected score was {d.expected}; it scored {view.result.final}.
-        The guarantee of {d.guarantee} is an average over the draw, fixed before
-        anyone knew the ticket. One performance can land below it.
+        This world’s expected score was {d.expected}; it scored{" "}
+        {view.result.final}. The guarantee of {d.guarantee} is an average over
+        the draw, fixed before anyone knew the ticket. One performance can land
+        below it.
       </p>
       <ul className="list">
         {d.realisedScores.map((r) => (
@@ -137,10 +179,16 @@ function Interpretations({ id, view, role }) {
   const d = useDispatch();
   const seq = useSelector((s) => s.replay.sequence);
   const r = useLoad(
-    () => Promise.all([api(`/api/dive/${id}/interpretation?seq=0`), api(`/api/dive/${id}/interpretation?seq=${seq}`)]),
+    () =>
+      Promise.all([
+        api(`/api/dive/${id}/interpretation?seq=0`),
+        api(`/api/dive/${id}/interpretation?seq=${seq}`),
+      ]),
     [id, seq],
   );
-  const calculating = r.data?.[1].projections.versions.some((v) => v.state === "calculating");
+  const calculating = r.data?.[1].projections.versions.some(
+    (v) => v.state === "calculating",
+  );
   useEffect(() => {
     if (!calculating) return;
     const t = setTimeout(r.reload, 700);
@@ -158,19 +206,29 @@ function Interpretations({ id, view, role }) {
         label="Archive sequence"
         value={seq}
         onChange={(v) => d(actions.replay.set({ sequence: Number(v) }))}
-        options={Array.from({ length: length + 1 }, (_, i) => [i, i ? `After correction ${i}` : "0, original atlas"])}
+        options={Array.from({ length: length + 1 }, (_, i) => [
+          i,
+          i ? `After correction ${i}` : "0, original atlas",
+        ])}
       />
       <Status of={r} />
       {r.data && (
         <div className="two">
-          {[["As played", r.data[0]], [seq ? `After correction ${seq}` : "Selected: original", r.data[1]]].map(([t, x], i) => (
+          {[
+            ["As played", r.data[0]],
+            [seq ? `After correction ${seq}` : "Selected: original", r.data[1]],
+          ].map(([t, x], i) => (
             <div key={i} className="panel" data-testid={`interpretation-${i}`}>
               <h3>{t}</h3>
-              <p>{x.fractured ? `Fractured. ${x.reason}` : `Intact, ${x.final} points`}</p>
+              <p>
+                {x.fractured
+                  ? `Fractured. ${x.reason}`
+                  : `Intact, ${x.final} points`}
+              </p>
               <Trace result={x} trace={view.trace} sources />
               <p>
-                Stored through journal version {x.projections.contiguousVersion} of{" "}
-                {x.projections.journalVersion}.
+                Stored through journal version {x.projections.contiguousVersion}{" "}
+                of {x.projections.journalVersion}.
               </p>
             </div>
           ))}
@@ -206,11 +264,41 @@ function Correct({ view, done }) {
       <summary>Add a correction for world {view.world}</summary>
       <form className="stack" onSubmit={submit}>
         <div className="row">
-          <Field label="First beat"><input type="number" min="1" max="3" value={f.from} onChange={on("from")} /></Field>
-          <Field label="End beat (not included)"><input type="number" min="2" max="4" value={f.to} onChange={on("to")} /></Field>
+          <Field label="First beat">
+            <input
+              type="number"
+              min="1"
+              max="3"
+              value={f.from}
+              onChange={on("from")}
+            />
+          </Field>
+          <Field label="End beat (not included)">
+            <input
+              type="number"
+              min="2"
+              max="4"
+              value={f.to}
+              onChange={on("to")}
+            />
+          </Field>
         </div>
-        <Field label="One tile per beat, separated by spaces"><input value={f.tiles} onChange={on("tiles")} required placeholder="+--+ -++-" /></Field>
-        <Field label="Reason"><input value={f.reason} onChange={on("reason")} required maxLength={300} /></Field>
+        <Field label="One tile per beat, separated by spaces">
+          <input
+            value={f.tiles}
+            onChange={on("tiles")}
+            required
+            placeholder="+--+ -++-"
+          />
+        </Field>
+        <Field label="Reason">
+          <input
+            value={f.reason}
+            onChange={on("reason")}
+            required
+            maxLength={300}
+          />
+        </Field>
         <button className="main">Append correction</button>
         <p role="status">{said}</p>
       </form>
@@ -229,7 +317,11 @@ function Notes({ id, view, role }) {
       notes.reload();
       say("");
     } catch (e) {
-      say(e.status ? `Not accepted: ${e.message}` : "Saved on this device. It will be sent when you reconnect.");
+      say(
+        e.status
+          ? `Not accepted: ${e.message}`
+          : "Saved on this device. It will be sent when you reconnect.",
+      );
     }
     Q(await offline.queuedNotes(role, id));
   };
@@ -253,8 +345,19 @@ function Notes({ id, view, role }) {
           T("");
         }}
       >
-        <Pick label="Beat" value={beat} onChange={B} options={view.trace.map((_, i) => [i + 1, i + 1])} />
-        <Field label="Note"><input value={text} maxLength={90} onChange={(e) => T(e.target.value)} /></Field>
+        <Pick
+          label="Beat"
+          value={beat}
+          onChange={B}
+          options={view.trace.map((_, i) => [i + 1, i + 1])}
+        />
+        <Field label="Note">
+          <input
+            value={text}
+            maxLength={90}
+            onChange={(e) => T(e.target.value)}
+          />
+        </Field>
         <button disabled={!text.trim()}>Add note</button>
       </form>
       <p role="status">{said}</p>
@@ -262,13 +365,19 @@ function Notes({ id, view, role }) {
         {notes.data?.visible.map((n) => (
           <li key={n.beat + n.text}>
             Beat {n.beat}: {n.text} ({n.authors.join(", ")}){" "}
-            <button className="quiet" aria-label={`Remove note ${n.text}`} onClick={() => write({ op: "remove", seen: n.tags })}>
+            <button
+              className="quiet"
+              aria-label={`Remove note ${n.text}`}
+              onClick={() => write({ op: "remove", seen: n.tags })}
+            >
               Remove
             </button>
           </li>
         ))}
         {queued.map((q) => (
-          <li key={q.id}>Waiting to send: {q.op.op === "add" ? q.op.text : "a removal"}</li>
+          <li key={q.id}>
+            Waiting to send: {q.op.op === "add" ? q.op.text : "a removal"}
+          </li>
         ))}
       </ul>
     </section>

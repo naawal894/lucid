@@ -142,7 +142,12 @@ export function certify(
   const { p, q, value } = solveGame(S);
   const used = rows.map((r, i) => ({ r, f: p[i] })).filter((x) => x.f.n > 0n);
   const lcm = used.reduce((l, x) => (l / gcd(l, x.f.d)) * x.f.d, 1n);
-  const columns = cases.map((_, c) => dot(p, S.map((r) => r[c])));
+  const columns = cases.map((_, c) =>
+    dot(
+      p,
+      S.map((r) => r[c]),
+    ),
+  );
   const upper = cat.policies
     .map((r) => dot(q, r.scores))
     .reduce((a, b) => (less(a, b) ? b : a));
@@ -170,7 +175,9 @@ export function certify(
       cases.map((c, i) => [c.id, show(q[i])]),
     ),
     upperBound: show(upper),
-    tight: cases.filter((_, i) => show(columns[i]) === show(value)).map((c) => c.id),
+    tight: cases
+      .filter((_, i) => show(columns[i]) === show(value))
+      .map((c) => c.id),
     coverage: {
       safeVectors: cat.count,
       method: "layered exact search; the checker repeats an independent search",
@@ -190,7 +197,8 @@ export function analyse(
   const certificate = certify(atlas, revision, catalogue, underwater);
   const second = certify(atlas, revision, catalogue, underwater, true);
   const differs =
-    second && JSON.stringify(second.entries) !== JSON.stringify(certificate!.entries);
+    second &&
+    JSON.stringify(second.entries) !== JSON.stringify(certificate!.entries);
   return {
     catalogue,
     certificate,

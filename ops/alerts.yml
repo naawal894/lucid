@@ -1,0 +1,15 @@
+groups:
+  - name: lucid
+    rules:
+      - alert: LucidInstanceDown
+        expr: up{job=~"lucid-.*"} == 0
+        for: 15s
+        annotations: { summary: "{{ $labels.instance }} has stopped answering" }
+      - alert: LucidPublicationDelay
+        expr: max(lucid_oldest_pending_seconds) > 30 or absent(lucid_oldest_pending_seconds)
+        for: 15s
+        annotations: { summary: "Projections are more than 30 seconds behind" }
+      - alert: LucidStalledPair
+        expr: max(lucid_stalled_pairs) > 0
+        for: 1m
+        annotations: { summary: "A beat has one sealed choice and no partner" }

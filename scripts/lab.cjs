@@ -35,9 +35,10 @@ function run() {
   const needMode = () => {
     if (!MODES.includes(mode)) throw Error("Mode is silent, iris or echo");
   };
-  const best = () => {
+  const best = (orEmpty = false) => {
     needMode();
     const { best } = S.search(atlas, mode);
+    if (!best && orEmpty) return {};
     if (!best) throw Error("No safe policy");
     return best.table;
   };
@@ -77,7 +78,7 @@ function run() {
       return S.conflict(
         atlas,
         mode,
-        args[2] ? JSON.parse(fs.readFileSync(args[2])) : best(),
+        args[2] ? JSON.parse(fs.readFileSync(args[2])) : best(args[1] === "1"),
         Number(args[1]),
       );
     case "independent":
@@ -91,7 +92,9 @@ function run() {
       return { mode, refutation: S.refute(atlas, mode) };
     case "play": {
       const w = atlas.worlds.find((x) => x.id === args[1]);
-      const trace = args[2].split(",").map((p) => ({ iris: +p[0], echo: +p[1] }));
+      const trace = args[2]
+        .split(",")
+        .map((p) => ({ iris: +p[0], echo: +p[1] }));
       return {
         world: w.id,
         histories: trace.map((_, t) =>

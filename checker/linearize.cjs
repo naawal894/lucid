@@ -10,16 +10,31 @@
  * is unknown (undefined) both are tried.
  */
 const fs = require("node:fs");
-const start = (h) => ({ phase: "Asleep", version: 0, done: 0, pending: {}, trace: [], receipts: {}, ...h.initial });
+const start = (h) => ({
+  phase: "Asleep",
+  version: 0,
+  done: 0,
+  pending: {},
+  trace: [],
+  receipts: {},
+  ...h.initial,
+});
 const clone = (s) => JSON.parse(JSON.stringify(s));
 /** Sequential specification. Returns [status, body, nextState]. */
 function step(s, o, beats) {
   const a = o.args;
-  const meaning = JSON.stringify([a.action, a.seat ?? null, a.beat ?? null, a.bit ?? null, a.version ?? null]);
+  const meaning = JSON.stringify([
+    a.action,
+    a.seat ?? null,
+    a.beat ?? null,
+    a.bit ?? null,
+    a.version ?? null,
+  ]);
   const id = o.actor + "|" + o.key;
   const old = s.receipts[id];
   if (old) return old.meaning === meaning ? [200, old.body, s] : [409, null, s];
-  if (o.actor !== (a.action === "choose" ? a.seat : "keeper")) return [403, null, s];
+  if (o.actor !== (a.action === "choose" ? a.seat : "keeper"))
+    return [403, null, s];
   const n = clone(s);
   let body;
   if (a.action === "open") {
@@ -27,7 +42,12 @@ function step(s, o, beats) {
     n.phase = "Dreaming";
     body = { action: "open", version: 1 };
   } else if (a.action === "choose") {
-    if (s.phase !== "Dreaming" || a.beat !== s.done + 1 || s.pending[a.seat] !== undefined) return [409, null, s];
+    if (
+      s.phase !== "Dreaming" ||
+      a.beat !== s.done + 1 ||
+      s.pending[a.seat] !== undefined
+    )
+      return [409, null, s];
     n.pending[a.seat] = a.bit;
     if (Object.keys(n.pending).length === 2) {
       n.trace.push([n.pending.iris, n.pending.echo]);
@@ -44,15 +64,28 @@ function step(s, o, beats) {
   n.receipts[id] = { meaning, body };
   return [200, body, n];
 }
-const agree = (want, got) => !want || Object.keys(got || {}).every((k) => want[k] === undefined || want[k] === got[k]);
+const agree = (want, got) =>
+  !want ||
+  Object.keys(got || {}).every(
+    (k) => want[k] === undefined || want[k] === got[k],
+  );
 function search(h, ops, checkFinal) {
   const contradictions = [];
   const seen = new Set();
   const go = (left, s, order) => {
     if (!left.length) {
       const f = checkFinal && h.final;
-      if (f && (f.version !== s.version || f.phase !== s.phase || JSON.stringify(f.trace) !== JSON.stringify(s.trace))) {
-        contradictions.push({ after: order, state: `v${s.version} ${s.phase}`, why: "final state differs" });
+      if (
+        f &&
+        (f.version !== s.version ||
+          f.phase !== s.phase ||
+          JSON.stringify(f.trace) !== JSON.stringify(s.trace))
+      ) {
+        contradictions.push({
+          after: order,
+          state: `v${s.version} ${s.phase}`,
+          why: "final state differs",
+        });
         return null;
       }
       return order;
@@ -62,12 +95,23 @@ function search(h, ops, checkFinal) {
     seen.add(memo);
     for (const o of left) {
       // o may be next only if no other remaining operation completed before it began
-      if (left.some((x) => x !== o && x.completed != null && x.completed < o.invoked)) continue;
+      if (
+        left.some(
+          (x) => x !== o && x.completed != null && x.completed < o.invoked,
+        )
+      )
+        continue;
       const rest = left.filter((x) => x !== o);
       const [status, body, next] = step(s, o, h.beats);
       if (o.response) {
         if (o.response.status !== status || !agree(o.response.body, body)) {
-          contradictions.push({ after: order, state: `v${s.version} ${s.phase} beat ${s.done + 1}`, operation: o.op, specification: { status, body }, recorded: o.response });
+          contradictions.push({
+            after: order,
+            state: `v${s.version} ${s.phase} beat ${s.done + 1}`,
+            operation: o.op,
+            specification: { status, body },
+            recorded: o.response,
+          });
           continue;
         }
         const r = go(rest, next, [...order, o.op]);
@@ -89,16 +133,27 @@ function search(h, ops, checkFinal) {
   return { order, contradictions };
 }
 function check(h) {
-  if (h.operations.length > 8) throw Error("Histories are limited to eight operations");
-  const ops = [...h.operations].sort((a, b) => a.invoked - b.invoked || (a.op < b.op ? -1 : 1));
+  if (h.operations.length > 8)
+    throw Error("Histories are limited to eight operations");
+  const ops = [...h.operations].sort(
+    (a, b) => a.invoked - b.invoked || (a.op < b.op ? -1 : 1),
+  );
   const all = search(h, ops, true);
   if (all.order) return { linearizable: true, legalOrder: all.order };
   for (let n = 1; n <= ops.length; n++) {
     const r = search(h, ops.slice(0, n), false);
     if (!r.order)
-      return { linearizable: false, failingPrefix: ops.slice(0, n).map((o) => o.op), contradictions: r.contradictions };
+      return {
+        linearizable: false,
+        failingPrefix: ops.slice(0, n).map((o) => o.op),
+        contradictions: r.contradictions,
+      };
   }
-  return { linearizable: false, failingPrefix: ops.map((o) => o.op), contradictions: all.contradictions };
+  return {
+    linearizable: false,
+    failingPrefix: ops.map((o) => o.op),
+    contradictions: all.contradictions,
+  };
 }
 module.exports = { check, step };
 if (require.main === module) {

@@ -4,7 +4,18 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, follow } from "../api";
 import { actions } from "../store";
 import * as offline from "../offline";
-import { Cues, Field, messageText, modeName, MODES, Pick, Status, Trace, useLoad, words } from "../parts";
+import {
+  Cues,
+  Field,
+  messageText,
+  modeName,
+  MODES,
+  Pick,
+  Status,
+  Trace,
+  useLoad,
+  words,
+} from "../parts";
 import { AtlasChoice, useAtlas } from "./atlas";
 
 export default function TheatrePage() {
@@ -45,7 +56,13 @@ function Lobby() {
       <ul className="list">
         {list.data?.map((d) => (
           <li key={d.id}>
-            <Link to={d.phase === "Published" ? `/archive/${d.id}` : `/theatre/${d.id}`}>
+            <Link
+              to={
+                d.phase === "Published"
+                  ? `/archive/${d.id}`
+                  : `/theatre/${d.id}`
+              }
+            >
               {d.id}
             </Link>{" "}
             {d.title}, {d.kind}, {d.phase.toLowerCase()}
@@ -116,7 +133,9 @@ function Guide({ id, view, role }) {
   const [busy, hold] = useState(false);
   if (view.phase === "Asleep")
     return <p>The keeper has not opened this dive. This page will update.</p>;
-  const pending = drafts.find((x) => x.beat === view.beat && x.state === "drafted");
+  const pending = drafts.find(
+    (x) => x.beat === view.beat && x.state === "drafted",
+  );
   const choose = async (bit) => {
     hold(true);
     await offline.draft(role, view, bit);
@@ -144,7 +163,9 @@ function Guide({ id, view, role }) {
       <h3>Your choices</h3>
       <p data-testid="own">
         {view.own
-          ? [...view.own].map((b, i) => `Beat ${i + 1}: ${words.act[b]} (${b})`).join(". ")
+          ? [...view.own]
+              .map((b, i) => `Beat ${i + 1}: ${words.act[b]} (${b})`)
+              .join(". ")
           : "None yet."}
       </p>
       <h3>Message</h3>
@@ -251,7 +272,11 @@ function Keeper({ id, view }) {
               choice. Waiting for the other seat.
             </p>
           )}
-          <Trace result={view.result} trace={view.trace} histories={view.histories} />
+          <Trace
+            result={view.result}
+            trace={view.trace}
+            histories={view.histories}
+          />
           <p>
             {view.result.fractured
               ? `Fractured: ${view.result.reason}. Accumulated points, for diagnosis only: ${view.result.accumulated}.`
@@ -293,18 +318,43 @@ function Opening({ send }) {
           world: world || atlas.worlds[0].id,
           channel,
           kind,
-          ...(kind === "official" && test !== "" ? { testTicket: Number(test) } : {}),
+          ...(kind === "official" && test !== ""
+            ? { testTicket: Number(test) }
+            : {}),
         });
       }}
     >
       <h2>Open this dive</h2>
       <AtlasChoice />
-      <Pick label="World" value={world || atlas.worlds[0].id} onChange={W} options={atlas.worlds.map((w) => [w.id, `${w.id}, ${w.place}`])} />
-      <Pick label="Line" value={channel} onChange={C} options={MODES.map((m) => [m, modeName[m]])} />
-      <Pick label="Designation" value={kind} onChange={K} options={[["rehearsal", "Rehearsal: guides choose freely"], ["official", "Official: a certified lottery is drawn"]]} />
+      <Pick
+        label="World"
+        value={world || atlas.worlds[0].id}
+        onChange={W}
+        options={atlas.worlds.map((w) => [w.id, `${w.id}, ${w.place}`])}
+      />
+      <Pick
+        label="Line"
+        value={channel}
+        onChange={C}
+        options={MODES.map((m) => [m, modeName[m]])}
+      />
+      <Pick
+        label="Designation"
+        value={kind}
+        onChange={K}
+        options={[
+          ["rehearsal", "Rehearsal: guides choose freely"],
+          ["official", "Official: a certified lottery is drawn"],
+        ]}
+      />
       {kind === "official" && (
         <Field label="Test ticket (leave empty for a live draw)">
-          <input type="number" min="0" value={test} onChange={(e) => T(e.target.value)} />
+          <input
+            type="number"
+            min="0"
+            value={test}
+            onChange={(e) => T(e.target.value)}
+          />
         </Field>
       )}
       <button className="main">Open dive</button>
@@ -315,14 +365,23 @@ function Lenses({ id, version }) {
   const [at, set] = useState(null);
   const v = Math.min(at ?? version, version);
   const both = useLoad(
-    () => Promise.all(["iris", "echo"].map((s) => api(`/api/dive/${id}?at=${v}&as=${s}`))),
+    () =>
+      Promise.all(
+        ["iris", "echo"].map((s) => api(`/api/dive/${id}?at=${v}&as=${s}`)),
+      ),
     [id, v],
   );
   return (
     <section>
       <h2>What each guide could see</h2>
       <Field label={`Journal version ${v} of ${version}`}>
-        <input type="range" min="0" max={version} value={v} onChange={(e) => set(Number(e.target.value))} />
+        <input
+          type="range"
+          min="0"
+          max={version}
+          value={v}
+          onChange={(e) => set(Number(e.target.value))}
+        />
       </Field>
       <Status of={both} />
       <div className="two">

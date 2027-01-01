@@ -37,7 +37,9 @@ export const mode = (v = "silent"): Mode => {
 export const whole = (v: unknown, name: string, min = 0, max = 1e9) => {
   const n = typeof v === "string" && /^\d{1,9}$/.test(v) ? Number(v) : v;
   if (!Number.isInteger(n) || (n as number) < min || (n as number) > max)
-    throw new BadRequestException(`${name} is an integer from ${min} to ${max}`);
+    throw new BadRequestException(
+      `${name} is an integer from ${min} to ${max}`,
+    );
   return n as number;
 };
 export class AtlasUpload {

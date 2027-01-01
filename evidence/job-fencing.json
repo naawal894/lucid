@@ -1,0 +1,45 @@
+{
+ "staleToken": 1,
+ "staleAccepted": false,
+ "currentToken": 2,
+ "currentAccepted": true,
+ "final": {
+  "id": "df99b8e2-186e-41fc-b1e5-8264238d487e",
+  "revision": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+  "channel": "iris",
+  "search_order": "first-beat shards by canonical table/1",
+  "status": "done",
+  "fence": 3,
+  "holder": "loom-1",
+  "lease_until": "2027-01-01T10:24:52.610Z",
+  "result": {
+   "table": {
+    "echo/0//_": 0,
+    "echo/1//_": 0,
+    "iris/0//_": 0,
+    "iris/1//_": 0,
+    "echo/00/0/0": 0,
+    "echo/00/0/?": 0,
+    "echo/01/0/0": 0,
+    "echo/01/0/?": 1,
+    "echo/10/0/0": 0,
+    "iris/00/0/_": 1,
+    "iris/10/0/_": 0,
+    "iris/11/0/_": 0,
+    "echo/001/00/0": 0,
+    "echo/001/00/?": 0,
+    "echo/010/00/0": 0,
+    "echo/010/01/?": 0,
+    "echo/101/00/0": 1,
+    "iris/001/01/_": 0,
+    "iris/101/00/_": 1,
+    "iris/110/00/_": 0
+   },
+   "value": "17/2",
+   "pureFloor": 7,
+   "safeVectors": 364
+  },
+  "shard": 16,
+  "shards": 16
+ }
+}

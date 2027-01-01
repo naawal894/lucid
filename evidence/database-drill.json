@@ -1,0 +1,90 @@
+{
+ "index": {
+  "decisions": 20008,
+  "query": "EXPLAIN (ANALYZE, BUFFERS) SELECT dive, version FROM decision WHERE at <= now() - interval '600 minutes' ORDER BY at DESC LIMIT 20",
+  "planBefore": [
+   "Limit  (cost=816.64..816.69 rows=20 width=20) (actual time=2.702..2.704 rows=20 loops=1)",
+   "  Buffers: shared hit=503",
+   "  ->  Sort  (cost=816.64..829.66 rows=5205 width=20) (actual time=2.701..2.702 rows=20 loops=1)",
+   "        Sort Key: at DESC",
+   "        Sort Method: top-N heapsort  Memory: 26kB",
+   "        Buffers: shared hit=503",
+   "        ->  Seq Scan on decision  (cost=0.00..678.14 rows=5205 width=20) (actual time=0.114..2.023 rows=5208 loops=1)",
+   "              Filter: (at <= (now() - '10:00:00'::interval))",
+   "              Rows Removed by Filter: 4800",
+   "              Buffers: shared hit=503",
+   "Planning Time: 0.067 ms",
+   "Execution Time: 2.722 ms"
+  ],
+  "planAfter": [
+   "Limit  (cost=0.29..8.39 rows=20 width=20) (actual time=0.014..0.025 rows=20 loops=1)",
+   "  Buffers: shared hit=22",
+   "  ->  Index Scan using decision_at on decision  (cost=0.29..2107.51 rows=5205 width=20) (actual time=0.013..0.023 rows=20 loops=1)",
+   "        Index Cond: (at <= (now() - '10:00:00'::interval))",
+   "        Buffers: shared hit=22",
+   "Planning Time: 0.062 ms",
+   "Execution Time: 0.036 ms"
+  ],
+  "insert10000Ms": {
+   "withoutIndex": 183.9,
+   "withIndex": 226.9
+  },
+  "indexBytes": 212992,
+  "primaryKeyLookup": [
+   "Index Scan using decision_pkey on decision  (cost=0.29..8.31 rows=1 width=225) (actual time=0.007..0.007 rows=1 loops=1)",
+   "  Index Cond: (((dive)::text = 'gen-77'::text) AND (version = 4))",
+   "  Buffers: shared hit=3",
+   "Planning:",
+   "  Buffers: shared hit=5",
+   "Planning Time: 0.101 ms",
+   "Execution Time: 0.017 ms"
+  ]
+ },
+ "restore": {
+  "method": "cold physical copy of the stopped cluster into a new data directory; new empty Redis",
+  "dive": "keepsake",
+  "identical": true,
+  "version": 8,
+  "result": {
+   "rows": [
+    {
+     "beat": 1,
+     "iris": 0,
+     "echo": 0,
+     "position": 0,
+     "tile": "+",
+     "points": 1,
+     "accumulated": 1,
+     "fractured": false,
+     "reason": null
+    },
+    {
+     "beat": 2,
+     "iris": 1,
+     "echo": 0,
+     "position": 2,
+     "tile": "-",
+     "points": 0,
+     "accumulated": 1,
+     "fractured": false,
+     "reason": null
+    },
+    {
+     "beat": 3,
+     "iris": 0,
+     "echo": 1,
+     "position": 1,
+     "tile": "+",
+     "points": 6,
+     "accumulated": 7,
+     "fractured": false,
+     "reason": null
+    }
+   ],
+   "accumulated": 7,
+   "fractured": false,
+   "reason": null,
+   "final": 7
+  }
+ }
+}

@@ -24,7 +24,9 @@ function run(file, args) {
   return new Promise((ok, no) => {
     const c = spawn(file, args, { stdio: "ignore", windowsHide: true });
     c.once("error", no);
-    c.once("exit", (code) => (code ? no(Error(`${path.basename(file)} exited ${code}`)) : ok()));
+    c.once("exit", (code) =>
+      code ? no(Error(`${path.basename(file)} exited ${code}`)) : ok(),
+    );
   });
 }
 function pgHome() {
@@ -39,16 +41,38 @@ function pgHome() {
   return to;
 }
 async function postgres(data, port, fresh) {
-  const exe = (n) => path.join(pgHome(), "bin", process.platform === "win32" ? `${n}.exe` : n);
+  const exe = (n) =>
+    path.join(pgHome(), "bin", process.platform === "win32" ? `${n}.exe` : n);
   if (fresh) fs.rmSync(data, { recursive: true, force: true });
   if (!fs.existsSync(path.join(data, "PG_VERSION")))
-    await run(exe("initdb"), ["-D", data, "-U", "lucid", "--auth=trust", "--encoding=UTF8", "--locale=C"]);
+    await run(exe("initdb"), [
+      "-D",
+      data,
+      "-U",
+      "lucid",
+      "--auth=trust",
+      "--encoding=UTF8",
+      "--locale=C",
+    ]);
   const ctl = (...a) => run(exe("pg_ctl"), ["-D", data, "-w", ...a]);
-  await ctl("-l", path.join(data, "server.log"), "-o", `-p ${port} -c listen_addresses=127.0.0.1 -c max_connections=120`, "start");
+  await ctl(
+    "-l",
+    path.join(data, "server.log"),
+    "-o",
+    `-p ${port} -c listen_addresses=127.0.0.1 -c max_connections=120`,
+    "start",
+  );
   const { Client } = require("pg");
-  const c = new Client({ host: "127.0.0.1", port, user: "lucid", database: "postgres" });
+  const c = new Client({
+    host: "127.0.0.1",
+    port,
+    user: "lucid",
+    database: "postgres",
+  });
   await c.connect();
-  if (!(await c.query("SELECT 1 FROM pg_database WHERE datname='lucid'")).rowCount)
+  if (
+    !(await c.query("SELECT 1 FROM pg_database WHERE datname='lucid'")).rowCount
+  )
     await c.query("CREATE DATABASE lucid");
   await c.end();
   return { stop: () => ctl("-m", "fast", "stop") };
@@ -76,15 +100,32 @@ async function start(o = {}) {
   const launch = (name, file, extra) => {
     const out = fs.openSync(path.join(dir, name + ".log"), "a");
     children_env[name] = [file, extra];
-    const c = spawn(process.execPath, [path.join(root, "dist", file)], {
-      cwd: root, env: { ...env, NODE_NAME: name, TRACE_FILE: path.join(dir, "traces.jsonl"), ...extra }, stdio: ["ignore", out, out],
-    });
+    const c = spawn(
+      process.execPath,
+      [path.join(o.dist ?? path.join(root, "dist"), file)],
+      {
+        cwd: root,
+        env: {
+          ...env,
+          NODE_NAME: name,
+          TRACE_FILE: path.join(dir, "traces.jsonl"),
+          ...extra,
+        },
+        stdio: ["ignore", out, out],
+      },
+    );
     children[name] = c;
     return c;
   };
   const ready = async (url, tries = 150) => {
     for (let i = 0; i < tries; i++) {
-      if (await fetch(url).then((r) => r.ok, () => false)) return;
+      if (
+        await fetch(url).then(
+          (r) => r.ok,
+          () => false,
+        )
+      )
+        return;
       await wait(200);
     }
     throw Error("Not ready: " + url);
@@ -94,9 +135,16 @@ async function start(o = {}) {
   launch("west", "main.js", { PORT: ports.west });
   launch("loom-1", "worker.js", { METRICS_PORT: base + 11 });
   launch("loom-2", "worker.js", { METRICS_PORT: base + 12 });
-  await Promise.all([...Object.values(ports).map((p) => ready(`http://127.0.0.1:${p}/ready`)), ready(`http://127.0.0.1:${base + 11}/`), ready(`http://127.0.0.1:${base + 12}/`)]);
+  await Promise.all([
+    ...Object.values(ports).map((p) => ready(`http://127.0.0.1:${p}/ready`)),
+    ready(`http://127.0.0.1:${base + 11}/`),
+    ready(`http://127.0.0.1:${base + 12}/`),
+  ]);
   let turn = 0;
-  const order = () => { const p = Object.values(ports); return turn++ % 2 ? p.reverse() : p; };
+  const order = () => {
+    const p = Object.values(ports);
+    return turn++ % 2 ? p.reverse() : p;
+  };
   const proxy = http.createServer((req, res) => {
     if (req.url === "/metrics") return res.writeHead(404).end();
     const parts = [];
@@ -104,15 +152,30 @@ async function start(o = {}) {
     req.on("end", () => {
       const body = Buffer.concat(parts);
       const attempt = ([port, ...rest]) => {
-        const up = http.request({ host: "127.0.0.1", port, path: req.url, method: req.method, headers: req.headers }, (r) => {
-          res.writeHead(r.statusCode, r.headers);
-          r.pipe(res);
-          r.on("error", () => res.destroy());
-        });
+        const up = http.request(
+          {
+            host: "127.0.0.1",
+            port,
+            path: req.url,
+            method: req.method,
+            headers: req.headers,
+          },
+          (r) => {
+            res.writeHead(r.statusCode, r.headers);
+            r.pipe(res);
+            r.on("error", () => res.destroy());
+          },
+        );
         up.on("error", (e) => {
           // Like nginx: only retry when the request was never delivered, or is a read.
-          if (rest.length && !res.headersSent && (e.code === "ECONNREFUSED" || req.method === "GET")) attempt(rest);
-          else if (!res.headersSent) res.writeHead(502).end('{"message":"Upstream unavailable"}');
+          if (
+            rest.length &&
+            !res.headersSent &&
+            (e.code === "ECONNREFUSED" || req.method === "GET")
+          )
+            attempt(rest);
+          else if (!res.headersSent)
+            res.writeHead(502).end('{"message":"Upstream unavailable"}');
           else res.destroy();
         });
         res.on("close", () => up.destroy());
@@ -122,28 +185,53 @@ async function start(o = {}) {
     });
   });
   await new Promise((r) => proxy.listen(base, "127.0.0.1", r));
-  const kill = (name) => new Promise((r) => { const c = children[name]; if (!c || c.exitCode !== null || c.signalCode) return r(); c.once("exit", r); c.kill("SIGKILL"); });
+  const kill = (name) =>
+    new Promise((r) => {
+      const c = children[name];
+      if (!c || c.exitCode !== null || c.signalCode) return r();
+      c.once("exit", r);
+      c.kill("SIGKILL");
+    });
   return {
-    url: `http://127.0.0.1:${base}`, east: `http://127.0.0.1:${ports.east}`, west: `http://127.0.0.1:${ports.west}`,
+    url: `http://127.0.0.1:${base}`,
+    east: `http://127.0.0.1:${ports.east}`,
+    west: `http://127.0.0.1:${ports.west}`,
     workers: [`http://127.0.0.1:${base + 11}`, `http://127.0.0.1:${base + 12}`],
-    env, dir, kill, children,
+    env,
+    dir,
+    kill,
+    children,
     async restart(name) {
       await kill(name);
       const [file, extra] = children_env[name];
       launch(name, file, extra);
-      await ready(extra.PORT ? `http://127.0.0.1:${extra.PORT}/ready` : `http://127.0.0.1:${extra.METRICS_PORT}/`);
+      await ready(
+        extra.PORT
+          ? `http://127.0.0.1:${extra.PORT}/ready`
+          : `http://127.0.0.1:${extra.METRICS_PORT}/`,
+      );
     },
     async stop() {
-      proxy.closeAllConnections(); proxy.close();
+      proxy.closeAllConnections();
+      proxy.close();
       await Promise.all(Object.keys(children).map(kill));
-      await redis?.stop(); await pg?.stop();
+      await redis?.stop();
+      await pg?.stop();
     },
   };
 }
 module.exports = { start, wait, LOCAL };
 if (require.main === module)
-  start({ base: Number(process.env.PORT || 8080) }).then((s) => {
-    console.log(`Lucid is ready at ${s.url}\nAccounts: keeper / keeper-local, iris / iris-local, echo / echo-local\nCtrl+C stops it.`);
-    const end = () => s.stop().then(() => process.exit(0));
-    process.on("SIGINT", end); process.on("SIGTERM", end);
-  }).catch((e) => { console.error(e); process.exit(1); });
+  start({ base: Number(process.env.PORT || 8080) })
+    .then((s) => {
+      console.log(
+        `Lucid is ready at ${s.url}\nAccounts: keeper / keeper-local, iris / iris-local, echo / echo-local\nCtrl+C stops it.`,
+      );
+      const end = () => s.stop().then(() => process.exit(0));
+      process.on("SIGINT", end);
+      process.on("SIGTERM", end);
+    })
+    .catch((e) => {
+      console.error(e);
+      process.exit(1);
+    });

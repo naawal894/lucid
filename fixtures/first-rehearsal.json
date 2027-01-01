@@ -1,0 +1,9 @@
+{
+  "title": "First rehearsal",
+  "weights": [2, 5],
+  "sendAfter": 1,
+  "worlds": [
+    { "id": "A", "place": "Spoon kitchen", "iris": "01", "echo": "10", "link": "clear", "tiles": ["+--+", "-++X"] },
+    { "id": "B", "place": "Spoon pantry", "iris": "01", "echo": "10", "link": "clear", "tiles": ["+--+", "--+X"] }
+  ]
+}

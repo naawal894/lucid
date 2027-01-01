@@ -1,10 +1,23 @@
 import "reflect-metadata";
 import { startTracing, metrics, traced } from "./telemetry";
 startTracing("lucid-api");
-import { Controller, Get, Header, Module, ServiceUnavailableException, ValidationPipe } from "@nestjs/common";
+import {
+  Controller,
+  Get,
+  Header,
+  Module,
+  ServiceUnavailableException,
+  ValidationPipe,
+} from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { NestExpressApplication } from "@nestjs/platform-express";
-import { json, NextFunction, Request, Response, static as files } from "express";
+import {
+  json,
+  NextFunction,
+  Request,
+  Response,
+  static as files,
+} from "express";
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import { hostname } from "node:os";
@@ -40,11 +53,23 @@ class OpsController {
     return register.metrics();
   }
 }
-@Module({ providers: [Solver, AtlasService], controllers: [AtlasController], exports: [AtlasService] })
+@Module({
+  providers: [Solver, AtlasService],
+  controllers: [AtlasController],
+  exports: [AtlasService],
+})
 class AtlasModule {}
-@Module({ imports: [AtlasModule], providers: [DiveService], controllers: [DiveController, ArchiveController, JobController] })
+@Module({
+  imports: [AtlasModule],
+  providers: [DiveService],
+  controllers: [DiveController, ArchiveController, JobController],
+})
 class TheatreModule {}
-@Module({ imports: [AtlasModule, TheatreModule], providers: [SessionGuard], controllers: [AuthController, OpsController] })
+@Module({
+  imports: [AtlasModule, TheatreModule],
+  providers: [SessionGuard],
+  controllers: [AuthController, OpsController],
+})
 class AppModule {}
 
 async function main() {
@@ -69,9 +94,22 @@ async function main() {
     void done.then(() => {
       if (req.path.endsWith("/feed")) return;
       const route = String(req.route?.path ?? "static");
-      const seconds = stop({ method: req.method, route, status: String(res.statusCode) });
+      const seconds = stop({
+        method: req.method,
+        route,
+        status: String(res.statusCode),
+      });
       if (api)
-        console.log(JSON.stringify({ request, node, method: req.method, route, status: res.statusCode, seconds }));
+        console.log(
+          JSON.stringify({
+            request,
+            node,
+            method: req.method,
+            route,
+            status: res.statusCode,
+            seconds,
+          }),
+        );
     });
     if (!api) return next();
     void traced(
@@ -89,7 +127,11 @@ async function main() {
   });
   app.use(json({ limit: "128kb" }));
   app.useGlobalPipes(
-    new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true }),
+    new ValidationPipe({
+      transform: true,
+      whitelist: true,
+      forbidNonWhitelisted: true,
+    }),
   );
   app.use(files("public"));
   app.use((req: Request, res: Response, next: NextFunction) => {

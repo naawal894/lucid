@@ -1,0 +1,9 @@
+{
+  "title": "Same light, different sound",
+  "weights": [1, 1],
+  "sendAfter": 1,
+  "worlds": [
+    { "id": "A", "place": "Quiet stair", "iris": "00", "echo": "00", "link": "clear", "tiles": ["++XX", "++XX"] },
+    { "id": "B", "place": "Ringing stair", "iris": "00", "echo": "11", "link": "clear", "tiles": ["XX++", "XX++"] }
+  ]
+}

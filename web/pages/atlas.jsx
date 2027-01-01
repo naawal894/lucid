@@ -27,9 +27,7 @@ export function useAtlas() {
   const { revision, current } = useSelector((s) => s.atlas);
   const load = useLoad(async () => {
     if (revision)
-      d(
-        actions.atlas.loaded(await api(`/api/atlas?revision=${revision}`)),
-      );
+      d(actions.atlas.loaded(await api(`/api/atlas?revision=${revision}`)));
   }, [revision]);
   return { revision, atlas: current, load };
 }
@@ -63,11 +61,23 @@ export default function AtlasPage() {
             sender’s choice on beat {atlas.sendAfter} is the message. Revision{" "}
             <code className="wrap">{revision}</code>
           </p>
-          <div className="scroll" tabIndex={0} role="region" aria-label="Worlds">
+          <div
+            className="scroll"
+            tabIndex={0}
+            role="region"
+            aria-label="Worlds"
+          >
             <table>
               <thead>
                 <tr>
-                  {["World", "Place", "Iris sees", "Echo hears", "Line", "Tiles by beat (00 01 10 11)"].map((h) => (
+                  {[
+                    "World",
+                    "Place",
+                    "Iris sees",
+                    "Echo hears",
+                    "Line",
+                    "Tiles by beat (00 01 10 11)",
+                  ].map((h) => (
                     <th key={h}>{h}</th>
                   ))}
                 </tr>
@@ -110,7 +120,11 @@ export default function AtlasPage() {
         <>
           <h2>Add an atlas</h2>
           <Field label="Atlas file (JSON)">
-            <input type="file" accept=".json,application/json" onChange={upload} />
+            <input
+              type="file"
+              accept=".json,application/json"
+              onChange={upload}
+            />
           </Field>
           <p role="status">{message}</p>
         </>

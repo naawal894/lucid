@@ -15,7 +15,10 @@ body {
   margin: 0;
   background: var(--night);
   color: var(--text);
-  font: 1rem/1.55 "Segoe UI", system-ui, sans-serif;
+  font:
+    1rem/1.55 "Segoe UI",
+    system-ui,
+    sans-serif;
 }
 main {
   max-width: 76rem;
@@ -329,7 +332,9 @@ svg {
   height: auto;
 }
 svg text {
-  font: 14px Consolas, monospace;
+  font:
+    14px Consolas,
+    monospace;
 }
 .edge path {
   fill: none;
@@ -350,6 +355,17 @@ summary {
 input[type="range"] {
   padding: 0;
   width: min(100%, 26rem);
+}
+.two {
+  margin-top: 1rem;
+}
+@media (max-width: 30rem) {
+  nav a {
+    padding: 0.65rem 0.45rem;
+  }
+  nav a:first-child {
+    margin-left: -0.45rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   * {

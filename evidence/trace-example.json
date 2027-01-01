@@ -1,0 +1,48 @@
+[
+ {
+  "trace": "d88e32cf9eaad9c5a79016be05892c08",
+  "span": "a0d6f18ce3c11870",
+  "parent": "26587bf726ea36e2",
+  "service": "lucid-api",
+  "name": "dive.transaction",
+  "ms": 10.953,
+  "attributes": {
+   "action": "open"
+  }
+ },
+ {
+  "trace": "d88e32cf9eaad9c5a79016be05892c08",
+  "span": "26587bf726ea36e2",
+  "parent": null,
+  "service": "lucid-api",
+  "name": "HTTP POST",
+  "ms": 18.7458,
+  "attributes": {
+   "node": "east",
+   "http.route": "/api/dive/:id",
+   "http.status_code": 200
+  }
+ },
+ {
+  "trace": "d88e32cf9eaad9c5a79016be05892c08",
+  "span": "a767eb9b7156baed",
+  "parent": "a0d6f18ce3c11870",
+  "service": "lucid-worker",
+  "name": "relay.send",
+  "ms": 1.442,
+  "attributes": {
+   "type": "score"
+  }
+ },
+ {
+  "trace": "d88e32cf9eaad9c5a79016be05892c08",
+  "span": "207c0934e0d00da4",
+  "parent": "a0d6f18ce3c11870",
+  "service": "lucid-worker",
+  "name": "projection.apply",
+  "ms": 10.8904,
+  "attributes": {
+   "type": "score"
+  }
+ }
+]

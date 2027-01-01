@@ -1,0 +1,4 @@
+PRACTICE ONLY, written by the AI assistant before running the case.
+Change: Echo in world B hears 10 instead of 11.
+Prediction: echo/11/* disappears and B joins A at echo/10/*. Worlds A and B become indistinguishable to both seats in every mode, so each policy takes the same actions in both. Beat 2 tiles are -++X and --+X: pair 10 is + in both, and beat 1 pair 00 or 11 is + in both. Therefore the pure floor stays 7 and the lottery value stays 7 in all modes.
+Disproof: any mode reporting a floor below 7, or a remaining history that separates A from B.

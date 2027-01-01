@@ -67,7 +67,10 @@ export class SessionGuard implements CanActivate {
     req.actor = claims.sub as Role;
     req.session = claims.sid;
     if (
-      this.reflector.getAllAndOverride("keeper", [c.getHandler(), c.getClass()]) &&
+      this.reflector.getAllAndOverride("keeper", [
+        c.getHandler(),
+        c.getClass(),
+      ]) &&
       req.actor !== "keeper"
     )
       throw new ForbiddenException("Keeper only");

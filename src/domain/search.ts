@@ -301,9 +301,7 @@ export function keeper(atlas: Atlas) {
   return {
     plans,
     blocked,
-    floor: blocked.length
-      ? null
-      : Math.min(...plans.map((p) => p.best!.score)),
+    floor: blocked.length ? null : Math.min(...plans.map((p) => p.best!.score)),
     /** null means the selected plan is locally implementable in that mode */
     violations,
   };

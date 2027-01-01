@@ -1,0 +1,7 @@
+{
+ "sealedAt": "2027-01-01T10:29:35.114Z",
+ "predictionSha256": "7fc50e3df293e2964c8d89d35d4b805ea85f090cfa79ce0c32103d44008643de",
+ "prediction": "PRACTICE ONLY, written by the AI assistant before running the case.\nChange: Echo in world B hears 10 instead of 11.\nPrediction: echo/11/* disappears and B joins A at echo/10/*. Worlds A and B become indistinguishable to both seats in every mode, so each policy takes the same actions in both. Beat 2 tiles are -++X and --+X: pair 10 is + in both, and beat 1 pair 00 or 11 is + in both. Therefore the pure floor stays 7 and the lottery value stays 7 in all modes.\nDisproof: any mode reporting a floor below 7, or a remaining history that separates A from B.\n",
+ "original": "f46bf155a786e460c88d8580cc79ecc1dc9f3c2b555996462158839e68e47432",
+ "changed": "fe980b1bed1ef517e4f740b1bb3751469f3e3a47176d8c744e7ea890da939f51"
+}

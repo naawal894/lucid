@@ -1,0 +1,61 @@
+{
+ "inspected": [
+  "view.role",
+  "view.dive",
+  "view.atlas",
+  "view.title",
+  "view.phase",
+  "view.kind",
+  "view.channel",
+  "view.beat",
+  "view.beats",
+  "view.beatRef",
+  "view.prefix",
+  "view.own",
+  "view.message",
+  "view.history",
+  "view.status",
+  "refusal.status",
+  "refusal.body",
+  "stream event",
+  "receipt"
+ ],
+ "eligiblePairs": 36,
+ "comparisons": 56,
+ "firstDifference": {
+  "mode": "silent",
+  "worlds": [
+   "A",
+   "B"
+  ],
+  "seat": "echo",
+  "beat": 2,
+  "left": "echo/00/0/_",
+  "right": "echo/01/0/_"
+ },
+ "partnerPendingComparisons": 36,
+ "lostTransmission": {
+  "sentBits": [
+   0,
+   1
+  ],
+  "receiverView": {
+   "role": "echo",
+   "dive": "DIVE",
+   "atlas": "be64341c3ab0d6540f4fd57c6d35b9d949d9fca589fb7c2884d897525e80463a",
+   "title": "Lantern Canal",
+   "phase": "Dreaming",
+   "kind": "rehearsal",
+   "channel": "iris",
+   "beat": 3,
+   "beats": 3,
+   "beatRef": "DIVE:beat-3",
+   "prefix": "000",
+   "own": "00",
+   "message": "?",
+   "history": "echo/000/00/?",
+   "status": "open"
+  },
+  "identical": true
+ }
+}

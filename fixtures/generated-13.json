@@ -1,0 +1,54 @@
+{
+  "title": "Generated atlas 13",
+  "weights": [
+    3,
+    9
+  ],
+  "sendAfter": 1,
+  "worlds": [
+    {
+      "id": "A",
+      "place": "Seed 13 street 1",
+      "iris": "10",
+      "echo": "00",
+      "link": "lost",
+      "tiles": [
+        "+++-",
+        "X--+"
+      ]
+    },
+    {
+      "id": "B",
+      "place": "Seed 13 street 2",
+      "iris": "10",
+      "echo": "00",
+      "link": "clear",
+      "tiles": [
+        "+-+-",
+        "++-+"
+      ]
+    },
+    {
+      "id": "C",
+      "place": "Seed 13 street 3",
+      "iris": "10",
+      "echo": "00",
+      "link": "lost",
+      "tiles": [
+        "X+-+",
+        "++-+"
+      ]
+    },
+    {
+      "id": "D",
+      "place": "Seed 13 street 4",
+      "iris": "10",
+      "echo": "00",
+      "link": "lost",
+      "tiles": [
+        "++X+",
+        "+-++"
+      ]
+    }
+  ]
+}

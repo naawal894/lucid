@@ -1,90 +1,70 @@
-# LUCID | The City That Can Be Remembered Only Once
+# Lucid: operating guide
 
-CS-301L · Individual practical examination
+CS-301L final examination. Two guides, one memory, an exact guarantee.
 
-The exam defines the dream, the observation rules and the conditions of publication. The atlas describes fictional places. Use simulated sessions only. Keep the entire starter, including .github, as an identifiable baseline in your private repository.
+## Run it locally (no Docker needed)
 
-## Local theatre
-
-Use Node.js 22.12 or later in the 22 series, or Node.js 24 with npm. Run these commands from the folder containing package.json.
+Needs Node.js 22.12 or later and Chrome (for the browser tests only).
 
     npm ci
-    npm run check
     npm run build
-    npm test
-    npm start
+    npm run local
 
-Open http://127.0.0.1:3000/ in three independent browser profiles. Use a common dive name of one to forty lowercase letters, digits or hyphens. Open the dive from the keeper profile. Each guide enters one choice per beat. When the dream ends, return to the keeper for publication.
+Open http://127.0.0.1:8080 in three browser profiles.
 
-| Account | Local password | Seat |
+| Account | Passphrase | Seat |
 |---|---|---|
-| keeper | keeper-local | Memory theatre |
-| iris | iris-local | Visual guide |
-| echo | echo-local | Auditory guide |
+| keeper | keeper-local | Operates the theatre |
+| iris | iris-local | Sees light |
+| echo | echo-local | Hears sound |
 
-Use the local SQL.js profile on a private computer. It stores the default atlas history in lucid.sqlite. The Compose profile uses generated credentials, PostgreSQL, Redis and a projection worker. Use a separate working database for each atlas.
+`npm run local` starts real PostgreSQL 17, a Redis-compatible server, two API replicas, two workers and a round-robin proxy. The first start downloads the Redis binary (about 14 MB). On Windows, programs and the database live in `%USERPROFILE%\lucid-local`, because Windows cannot start programs from very long paths. Delete that folder to remove every local trace.
 
-## Recordings
+Redis on Windows is Memurai, a Redis-compatible build. Docker and CI use official Redis 7.
 
-Run the following commands in a second terminal. Use fresh dive names each time.
-
-    npm run smoke
-    node scripts/field.cjs data/canal.json bridge
-    node scripts/replay.cjs exports/bridge.json 3 iris
-    node scripts/replay.cjs exports/bridge.json
-    node scripts/lenses.cjs exports/bridge.json
-    npm run load
-
-The field client operates all three seats and exports a journal. The replay arguments select a version and a seat. The default replay is the final keeper view. Lenses prints the projections for all three seats and is intended for private analysis. The Postman collection in ops uses collection variables. Set role, password, dive and base. Run Sign in when changing roles.
-
-For the second atlas stop the first service. In Bash use
-
-    ATLAS_FILE=data/tidal.json DB_FILE=tidal.sqlite npm start
-
-In PowerShell use
-
-    $env:ATLAS_FILE="data/tidal.json"
-    $env:DB_FILE="tidal.sqlite"
-    npm start
-
-In the replay terminal set export ATLAS_FILE=data/tidal.json in Bash or $env:ATLAS_FILE="data/tidal.json" in PowerShell. Then run
-
-    node scripts/field.cjs data/tide.json stair
-    node scripts/replay.cjs exports/stair.json
-
-Use fresh shells to return to Lantern Canal. The smoke client operates the canal recording.
-
-## Policy laboratory
-
-Build before using the offline tools. The laboratory reads the named atlas independently of the deployed service. Use silent, iris or echo as the channel.
-
-    node scripts/lab.cjs data/lantern.json silent catalogue
-    node scripts/lab.cjs data/lantern.json silent lottery 1000 > draw.json
-    node scripts/lab.cjs data/lantern.json silent check draw.json
-    node scripts/lab.cjs data/tidal.json echo catalogue
-
-The web folder contains the React application. The src folder contains the domain, HTTP service, database and worker. The scripts folder contains local clients. Keep exported records and private settings separate from the release.
-
-## Network deployment in the lab
-
-Use Docker with Compose v2. In a fresh working copy run these commands.
+## Run it with Docker
 
     node scripts/setup.cjs
     docker build -t lucid:local .
     docker compose up --no-build -d --wait
-    docker compose ps
+    node --env-file=.env scripts/gate.cjs
 
-Setup generates an untracked .env file once. Use its role passwords for the network profile. The NGINX address is http://127.0.0.1:8080/. The two services use PostgreSQL and Redis. Open Grafana at http://127.0.0.1:3100/ using admin and GRAFANA_PASSWORD. Open the Lucid dashboard. Prometheus runs at http://127.0.0.1:9090/. PostgreSQL runs ops/schema.sql when its named volume is first created. Stop the stack with docker compose down to retain the database.
+Setup writes random passwords to `.env` once. The theatre is on port 8080, Grafana 3100 (admin and `GRAFANA_PASSWORD`), Prometheus 9090, traces 16686.
 
-Set BASE_URL to http://127.0.0.1:8080 using export BASE_URL=http://127.0.0.1:8080 in bash or $env:BASE_URL="http://127.0.0.1:8080" in PowerShell. Run network clients as follows.
+## Reproduce each exhibit
 
-    node --env-file=.env scripts/rehearsal.cjs
-    node --env-file=.env scripts/field.cjs
-    node --env-file=.env scripts/load.cjs
+| What | Command |
+|---|---|
+| All tests | `npm test` |
+| Both rehearsals, races, paired observations, appeal, recovery | `node --test tests/integration.test.cjs` |
+| Browser journeys and browser curtain test | `node --test tests/browser.test.cjs` |
+| Compare keeper, single policy and lottery | `node scripts/lab.cjs data/tidal.json compare` (add `underwater`) |
+| Make a certificate | `node scripts/lab.cjs data/tidal.json certificate iris out.json` |
+| Check a certificate in a separate process | `node checker/verify-certificate.cjs data/tidal.json out.json` |
+| See one rejected | `node checker/verify-certificate.cjs data/tidal.json evidence/cert-altered.json` |
+| Smallest conflict, information map, replay | `node scripts/lab.cjs` prints help |
+| Generate an atlas from a seed | `node scripts/lab.cjs generate 13` |
+| Check a recorded history | `node checker/linearize.cjs history.json` |
+| Workload, healthy and broken | `npm run workload` |
+| Query plans, backup and restore | `node scripts/database-drill.cjs` |
+| Halted promotion and rollback | `node scripts/release-drill.cjs` |
+| Rebuild projections after losing the stream | `npm run reconcile` with `DATABASE_URL` set |
+| Part D: seal a prediction, then measure | `node scripts/appeal.cjs seal DIR a.json b.json prediction.txt`, then `run DIR` |
+| API collection | `npx newman run ops/Lucid.postman_collection.json` |
 
-## Release environment
+## Legend
 
-Retain .github when importing the repository. GitHub Actions uses GHCR on main. Use a private repository with package publishing permission. Configure the dream environment with approvals and an isolated trusted Linux runner labelled lucid with Docker Compose, curl and registry pull access. RELEASE_DIR points to a private directory outside the checkout with a separately generated .env. Set ENABLE_RELEASE to yes only on the intended repository. The script uses the lucid Compose project and the local ports above.
+| Residents say | Atlas field |
+|---|---|
+| shade / light | 0 / 1 in `iris` |
+| quiet / sound | 0 / 1 in `echo` |
+| hold / release | choice 0 / 1 |
+| tile entry for Iris i, Echo e | character 2i + e of that beat's tile |
+| preserved, missed, fractured | `+` earns the weight, `-` earns zero, `X` fractures; two misses in a row fracture |
+| underwater | `link: "lost"`; the receiver sees `?`, the sender is not told |
 
-Use an isolated lab environment. Exclude private credentials, access tokens, development databases and dependency folders from submissions.
+Worked example, `data/canal.json` in world D: pairs 00, 10, 01 read entry 0 of `+XX+`, entry 2 of `++-+` and entry 1 of `-++-`: `+`, `-`, `+`. Score 1 + 0 + 6 = 7, intact.
 
+## Where things are
+
+`src/domain` pure rules, search and exact lottery. `src` NestJS modules, migrations, worker. `web` React and Redux. `checker` independent checkers that import nothing from `src`. `ops` deployment. `docs` protocol, proof, decisions. `evidence` recorded results.

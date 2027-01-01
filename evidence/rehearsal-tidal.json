@@ -1,0 +1,1150 @@
+{
+ "asSupplied": {
+  "steps": [
+   {
+    "version": 1,
+    "command": {
+     "action": "open",
+     "world": "L",
+     "channel": "echo"
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 1,
+     "beats": 3,
+     "beatRef": "tide-3:beat-1",
+     "prefix": "0",
+     "own": "",
+     "message": "_",
+     "history": "iris/0//_",
+     "status": "open"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 1,
+     "beats": 3,
+     "beatRef": "tide-3:beat-1",
+     "prefix": "0",
+     "own": "",
+     "message": "_",
+     "history": "echo/0//_",
+     "status": "open"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 1,
+     "beats": 3,
+     "version": 1,
+     "world": "L",
+     "place": "The loom",
+     "link": "lost",
+     "trace": [],
+     "histories": [],
+     "result": {
+      "rows": [],
+      "accumulated": 0,
+      "fractured": false,
+      "reason": null,
+      "final": 0
+     },
+     "pending": {}
+    }
+   },
+   {
+    "version": 2,
+    "command": {
+     "action": "choose",
+     "seat": "iris",
+     "bit": 0
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 1,
+     "beats": 3,
+     "beatRef": "tide-3:beat-1",
+     "prefix": "0",
+     "own": "0",
+     "message": "_",
+     "history": "iris/0//_",
+     "status": "sealed"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 1,
+     "beats": 3,
+     "beatRef": "tide-3:beat-1",
+     "prefix": "0",
+     "own": "",
+     "message": "_",
+     "history": "echo/0//_",
+     "status": "open"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 1,
+     "beats": 3,
+     "version": 2,
+     "world": "L",
+     "place": "The loom",
+     "link": "lost",
+     "trace": [],
+     "histories": [],
+     "result": {
+      "rows": [],
+      "accumulated": 0,
+      "fractured": false,
+      "reason": null,
+      "final": 0
+     },
+     "pending": {
+      "iris": 0
+     }
+    }
+   },
+   {
+    "version": 3,
+    "command": {
+     "action": "choose",
+     "seat": "echo",
+     "bit": 0
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 2,
+     "beats": 3,
+     "beatRef": "tide-3:beat-2",
+     "prefix": "00",
+     "own": "0",
+     "message": "?",
+     "history": "iris/00/0/?",
+     "status": "open"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 2,
+     "beats": 3,
+     "beatRef": "tide-3:beat-2",
+     "prefix": "01",
+     "own": "0",
+     "message": "_",
+     "history": "echo/01/0/_",
+     "status": "open"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 2,
+     "beats": 3,
+     "version": 3,
+     "world": "L",
+     "place": "The loom",
+     "link": "lost",
+     "trace": [
+      {
+       "echo": 0,
+       "iris": 0
+      }
+     ],
+     "histories": [
+      {
+       "iris": "iris/0//_",
+       "echo": "echo/0//_"
+      }
+     ],
+     "result": {
+      "rows": [
+       {
+        "beat": 1,
+        "iris": 0,
+        "echo": 0,
+        "position": 0,
+        "tile": "+",
+        "points": 2,
+        "accumulated": 2,
+        "fractured": false,
+        "reason": null
+       }
+      ],
+      "accumulated": 2,
+      "fractured": false,
+      "reason": null,
+      "final": 2
+     },
+     "pending": {}
+    }
+   },
+   {
+    "version": 4,
+    "command": {
+     "action": "choose",
+     "seat": "echo",
+     "bit": 1
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 2,
+     "beats": 3,
+     "beatRef": "tide-3:beat-2",
+     "prefix": "00",
+     "own": "0",
+     "message": "?",
+     "history": "iris/00/0/?",
+     "status": "open"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 2,
+     "beats": 3,
+     "beatRef": "tide-3:beat-2",
+     "prefix": "01",
+     "own": "01",
+     "message": "_",
+     "history": "echo/01/0/_",
+     "status": "sealed"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 2,
+     "beats": 3,
+     "version": 4,
+     "world": "L",
+     "place": "The loom",
+     "link": "lost",
+     "trace": [
+      {
+       "echo": 0,
+       "iris": 0
+      }
+     ],
+     "histories": [
+      {
+       "iris": "iris/0//_",
+       "echo": "echo/0//_"
+      }
+     ],
+     "result": {
+      "rows": [
+       {
+        "beat": 1,
+        "iris": 0,
+        "echo": 0,
+        "position": 0,
+        "tile": "+",
+        "points": 2,
+        "accumulated": 2,
+        "fractured": false,
+        "reason": null
+       }
+      ],
+      "accumulated": 2,
+      "fractured": false,
+      "reason": null,
+      "final": 2
+     },
+     "pending": {
+      "echo": 1
+     }
+    }
+   },
+   {
+    "version": 5,
+    "command": {
+     "action": "choose",
+     "seat": "iris",
+     "bit": 1
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 3,
+     "beats": 3,
+     "beatRef": "tide-3:beat-3",
+     "prefix": "001",
+     "own": "01",
+     "message": "?",
+     "history": "iris/001/01/?",
+     "status": "open"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 3,
+     "beats": 3,
+     "beatRef": "tide-3:beat-3",
+     "prefix": "010",
+     "own": "01",
+     "message": "_",
+     "history": "echo/010/01/_",
+     "status": "open"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 3,
+     "beats": 3,
+     "version": 5,
+     "world": "L",
+     "place": "The loom",
+     "link": "lost",
+     "trace": [
+      {
+       "echo": 0,
+       "iris": 0
+      },
+      {
+       "echo": 1,
+       "iris": 1
+      }
+     ],
+     "histories": [
+      {
+       "iris": "iris/0//_",
+       "echo": "echo/0//_"
+      },
+      {
+       "iris": "iris/00/0/?",
+       "echo": "echo/01/0/_"
+      }
+     ],
+     "result": {
+      "rows": [
+       {
+        "beat": 1,
+        "iris": 0,
+        "echo": 0,
+        "position": 0,
+        "tile": "+",
+        "points": 2,
+        "accumulated": 2,
+        "fractured": false,
+        "reason": null
+       },
+       {
+        "beat": 2,
+        "iris": 1,
+        "echo": 1,
+        "position": 3,
+        "tile": "+",
+        "points": 5,
+        "accumulated": 7,
+        "fractured": false,
+        "reason": null
+       }
+      ],
+      "accumulated": 7,
+      "fractured": false,
+      "reason": null,
+      "final": 7
+     },
+     "pending": {}
+    }
+   },
+   {
+    "version": 6,
+    "command": {
+     "action": "choose",
+     "seat": "iris",
+     "bit": 1
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 3,
+     "beats": 3,
+     "beatRef": "tide-3:beat-3",
+     "prefix": "001",
+     "own": "011",
+     "message": "?",
+     "history": "iris/001/01/?",
+     "status": "sealed"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 3,
+     "beats": 3,
+     "beatRef": "tide-3:beat-3",
+     "prefix": "010",
+     "own": "01",
+     "message": "_",
+     "history": "echo/010/01/_",
+     "status": "open"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Dreaming",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 3,
+     "beats": 3,
+     "version": 6,
+     "world": "L",
+     "place": "The loom",
+     "link": "lost",
+     "trace": [
+      {
+       "echo": 0,
+       "iris": 0
+      },
+      {
+       "echo": 1,
+       "iris": 1
+      }
+     ],
+     "histories": [
+      {
+       "iris": "iris/0//_",
+       "echo": "echo/0//_"
+      },
+      {
+       "iris": "iris/00/0/?",
+       "echo": "echo/01/0/_"
+      }
+     ],
+     "result": {
+      "rows": [
+       {
+        "beat": 1,
+        "iris": 0,
+        "echo": 0,
+        "position": 0,
+        "tile": "+",
+        "points": 2,
+        "accumulated": 2,
+        "fractured": false,
+        "reason": null
+       },
+       {
+        "beat": 2,
+        "iris": 1,
+        "echo": 1,
+        "position": 3,
+        "tile": "+",
+        "points": 5,
+        "accumulated": 7,
+        "fractured": false,
+        "reason": null
+       }
+      ],
+      "accumulated": 7,
+      "fractured": false,
+      "reason": null,
+      "final": 7
+     },
+     "pending": {
+      "iris": 1
+     }
+    }
+   },
+   {
+    "version": 7,
+    "command": {
+     "action": "choose",
+     "seat": "echo",
+     "bit": 0
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Awake",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 3,
+     "beats": 3,
+     "prefix": "001",
+     "own": "011",
+     "message": "?",
+     "history": "iris/001/01/?",
+     "status": "resolved"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Awake",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 3,
+     "beats": 3,
+     "prefix": "010",
+     "own": "010",
+     "message": "_",
+     "history": "echo/010/01/_",
+     "status": "resolved"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Awake",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 3,
+     "beats": 3,
+     "version": 7,
+     "world": "L",
+     "place": "The loom",
+     "link": "lost",
+     "trace": [
+      {
+       "echo": 0,
+       "iris": 0
+      },
+      {
+       "echo": 1,
+       "iris": 1
+      },
+      {
+       "echo": 0,
+       "iris": 1
+      }
+     ],
+     "histories": [
+      {
+       "iris": "iris/0//_",
+       "echo": "echo/0//_"
+      },
+      {
+       "iris": "iris/00/0/?",
+       "echo": "echo/01/0/_"
+      },
+      {
+       "iris": "iris/001/01/?",
+       "echo": "echo/010/01/_"
+      }
+     ],
+     "result": {
+      "rows": [
+       {
+        "beat": 1,
+        "iris": 0,
+        "echo": 0,
+        "position": 0,
+        "tile": "+",
+        "points": 2,
+        "accumulated": 2,
+        "fractured": false,
+        "reason": null
+       },
+       {
+        "beat": 2,
+        "iris": 1,
+        "echo": 1,
+        "position": 3,
+        "tile": "+",
+        "points": 5,
+        "accumulated": 7,
+        "fractured": false,
+        "reason": null
+       },
+       {
+        "beat": 3,
+        "iris": 1,
+        "echo": 0,
+        "position": 2,
+        "tile": "+",
+        "points": 3,
+        "accumulated": 10,
+        "fractured": false,
+        "reason": null
+       }
+      ],
+      "accumulated": 10,
+      "fractured": false,
+      "reason": null,
+      "final": 10
+     }
+    }
+   },
+   {
+    "version": 8,
+    "command": {
+     "action": "publish"
+    },
+    "iris": {
+     "role": "iris",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Awake",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 3,
+     "beats": 3,
+     "prefix": "001",
+     "own": "011",
+     "message": "?",
+     "history": "iris/001/01/?",
+     "status": "resolved"
+    },
+    "echo": {
+     "role": "echo",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Awake",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 3,
+     "beats": 3,
+     "prefix": "010",
+     "own": "010",
+     "message": "_",
+     "history": "echo/010/01/_",
+     "status": "resolved"
+    },
+    "keeper": {
+     "role": "keeper",
+     "dive": "tide-3",
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "title": "The Rooms Below the Tide",
+     "phase": "Published",
+     "kind": "rehearsal",
+     "channel": "echo",
+     "beat": 3,
+     "beats": 3,
+     "version": 8,
+     "world": "L",
+     "place": "The loom",
+     "link": "lost",
+     "trace": [
+      {
+       "echo": 0,
+       "iris": 0
+      },
+      {
+       "echo": 1,
+       "iris": 1
+      },
+      {
+       "echo": 0,
+       "iris": 1
+      }
+     ],
+     "histories": [
+      {
+       "iris": "iris/0//_",
+       "echo": "echo/0//_"
+      },
+      {
+       "iris": "iris/00/0/?",
+       "echo": "echo/01/0/_"
+      },
+      {
+       "iris": "iris/001/01/?",
+       "echo": "echo/010/01/_"
+      }
+     ],
+     "result": {
+      "rows": [
+       {
+        "beat": 1,
+        "iris": 0,
+        "echo": 0,
+        "position": 0,
+        "tile": "+",
+        "points": 2,
+        "accumulated": 2,
+        "fractured": false,
+        "reason": null
+       },
+       {
+        "beat": 2,
+        "iris": 1,
+        "echo": 1,
+        "position": 3,
+        "tile": "+",
+        "points": 5,
+        "accumulated": 7,
+        "fractured": false,
+        "reason": null
+       },
+       {
+        "beat": 3,
+        "iris": 1,
+        "echo": 0,
+        "position": 2,
+        "tile": "+",
+        "points": 3,
+        "accumulated": 10,
+        "fractured": false,
+        "reason": null
+       }
+      ],
+      "accumulated": 10,
+      "fractured": false,
+      "reason": null,
+      "final": 10
+     }
+    }
+   }
+  ],
+  "events": [
+   {
+    "version": 1,
+    "actor": "keeper",
+    "key": "5fae1ee0-2401-427c-91ed-071a68bafc3d",
+    "command": {
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "world": "L",
+     "action": "open",
+     "channel": "echo",
+     "version": 0
+    },
+    "at": "2027-01-01T10:24:16.343Z"
+   },
+   {
+    "version": 2,
+    "actor": "iris",
+    "key": "3e86222e-607a-441c-9613-43a0686a7f71",
+    "command": {
+     "bit": 0,
+     "beat": 1,
+     "seat": "iris",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.367Z"
+   },
+   {
+    "version": 3,
+    "actor": "echo",
+    "key": "c7b5da29-c0ac-442c-85e6-09316c48c379",
+    "command": {
+     "bit": 0,
+     "beat": 1,
+     "seat": "echo",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.420Z"
+   },
+   {
+    "version": 4,
+    "actor": "echo",
+    "key": "c8d53ec0-01dd-4bc0-8491-d5cfdea896a5",
+    "command": {
+     "bit": 1,
+     "beat": 2,
+     "seat": "echo",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.465Z"
+   },
+   {
+    "version": 5,
+    "actor": "iris",
+    "key": "ee57b2a6-843f-483a-921a-188ebd17cf7a",
+    "command": {
+     "bit": 1,
+     "beat": 2,
+     "seat": "iris",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.515Z"
+   },
+   {
+    "version": 6,
+    "actor": "iris",
+    "key": "3f3a6d69-a80e-4590-9ad0-e9ef033fb75f",
+    "command": {
+     "bit": 1,
+     "beat": 3,
+     "seat": "iris",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.543Z"
+   },
+   {
+    "version": 7,
+    "actor": "echo",
+    "key": "edc47268-ac28-4352-a675-7483e3d0a410",
+    "command": {
+     "bit": 0,
+     "beat": 3,
+     "seat": "echo",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.568Z"
+   },
+   {
+    "version": 8,
+    "actor": "keeper",
+    "key": "06b8711f-ddad-4b07-b448-953571449a94",
+    "command": {
+     "action": "publish",
+     "version": 7
+    },
+    "at": "2027-01-01T10:24:16.592Z"
+   }
+  ],
+  "final": {
+   "role": "keeper",
+   "dive": "tide-3",
+   "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+   "title": "The Rooms Below the Tide",
+   "phase": "Published",
+   "kind": "rehearsal",
+   "channel": "echo",
+   "beat": 3,
+   "beats": 3,
+   "version": 8,
+   "world": "L",
+   "place": "The loom",
+   "link": "lost",
+   "trace": [
+    {
+     "echo": 0,
+     "iris": 0
+    },
+    {
+     "echo": 1,
+     "iris": 1
+    },
+    {
+     "echo": 0,
+     "iris": 1
+    }
+   ],
+   "histories": [
+    {
+     "iris": "iris/0//_",
+     "echo": "echo/0//_"
+    },
+    {
+     "iris": "iris/00/0/?",
+     "echo": "echo/01/0/_"
+    },
+    {
+     "iris": "iris/001/01/?",
+     "echo": "echo/010/01/_"
+    }
+   ],
+   "result": {
+    "rows": [
+     {
+      "beat": 1,
+      "iris": 0,
+      "echo": 0,
+      "position": 0,
+      "tile": "+",
+      "points": 2,
+      "accumulated": 2,
+      "fractured": false,
+      "reason": null
+     },
+     {
+      "beat": 2,
+      "iris": 1,
+      "echo": 1,
+      "position": 3,
+      "tile": "+",
+      "points": 5,
+      "accumulated": 7,
+      "fractured": false,
+      "reason": null
+     },
+     {
+      "beat": 3,
+      "iris": 1,
+      "echo": 0,
+      "position": 2,
+      "tile": "+",
+      "points": 3,
+      "accumulated": 10,
+      "fractured": false,
+      "reason": null
+     }
+    ],
+    "accumulated": 10,
+    "fractured": false,
+    "reason": null,
+    "final": 10
+   }
+  }
+ },
+ "reversed": {
+  "events": [
+   {
+    "version": 1,
+    "actor": "keeper",
+    "key": "24e18a3a-aabd-4110-9765-ec59d052561e",
+    "command": {
+     "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+     "world": "L",
+     "action": "open",
+     "channel": "echo",
+     "version": 0
+    },
+    "at": "2027-01-01T10:24:16.618Z"
+   },
+   {
+    "version": 2,
+    "actor": "echo",
+    "key": "29a8e0ed-6ee7-4c4e-824a-7a650e9a254c",
+    "command": {
+     "bit": 0,
+     "beat": 1,
+     "seat": "echo",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.637Z"
+   },
+   {
+    "version": 3,
+    "actor": "iris",
+    "key": "a9953aa5-aece-404a-8774-26549b57a854",
+    "command": {
+     "bit": 0,
+     "beat": 1,
+     "seat": "iris",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.655Z"
+   },
+   {
+    "version": 4,
+    "actor": "iris",
+    "key": "aa490555-b63a-4781-8d56-f02d48941ed7",
+    "command": {
+     "bit": 1,
+     "beat": 2,
+     "seat": "iris",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.673Z"
+   },
+   {
+    "version": 5,
+    "actor": "echo",
+    "key": "6c6d09ca-1be8-4a66-a0c5-3f03cd145d61",
+    "command": {
+     "bit": 1,
+     "beat": 2,
+     "seat": "echo",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.691Z"
+   },
+   {
+    "version": 6,
+    "actor": "echo",
+    "key": "d639b420-a351-46c2-804f-af3829e2a538",
+    "command": {
+     "bit": 0,
+     "beat": 3,
+     "seat": "echo",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.709Z"
+   },
+   {
+    "version": 7,
+    "actor": "iris",
+    "key": "21d0c7ff-bc82-4970-b813-e6528bede23c",
+    "command": {
+     "bit": 1,
+     "beat": 3,
+     "seat": "iris",
+     "action": "choose"
+    },
+    "at": "2027-01-01T10:24:16.729Z"
+   },
+   {
+    "version": 8,
+    "actor": "keeper",
+    "key": "5376014e-330f-4894-9db2-020fa96a4d5e",
+    "command": {
+     "action": "publish",
+     "version": 7
+    },
+    "at": "2027-01-01T10:24:16.747Z"
+   }
+  ],
+  "final": {
+   "role": "keeper",
+   "dive": "tide-4",
+   "atlas": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+   "title": "The Rooms Below the Tide",
+   "phase": "Published",
+   "kind": "rehearsal",
+   "channel": "echo",
+   "beat": 3,
+   "beats": 3,
+   "version": 8,
+   "world": "L",
+   "place": "The loom",
+   "link": "lost",
+   "trace": [
+    {
+     "echo": 0,
+     "iris": 0
+    },
+    {
+     "echo": 1,
+     "iris": 1
+    },
+    {
+     "echo": 0,
+     "iris": 1
+    }
+   ],
+   "histories": [
+    {
+     "iris": "iris/0//_",
+     "echo": "echo/0//_"
+    },
+    {
+     "iris": "iris/00/0/?",
+     "echo": "echo/01/0/_"
+    },
+    {
+     "iris": "iris/001/01/?",
+     "echo": "echo/010/01/_"
+    }
+   ],
+   "result": {
+    "rows": [
+     {
+      "beat": 1,
+      "iris": 0,
+      "echo": 0,
+      "position": 0,
+      "tile": "+",
+      "points": 2,
+      "accumulated": 2,
+      "fractured": false,
+      "reason": null
+     },
+     {
+      "beat": 2,
+      "iris": 1,
+      "echo": 1,
+      "position": 3,
+      "tile": "+",
+      "points": 5,
+      "accumulated": 7,
+      "fractured": false,
+      "reason": null
+     },
+     {
+      "beat": 3,
+      "iris": 1,
+      "echo": 0,
+      "position": 2,
+      "tile": "+",
+      "points": 3,
+      "accumulated": 10,
+      "fractured": false,
+      "reason": null
+     }
+    ],
+    "accumulated": 10,
+    "fractured": false,
+    "reason": null,
+    "final": 10
+   }
+  }
+ }
+}

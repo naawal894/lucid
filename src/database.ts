@@ -39,7 +39,7 @@ CREATE TABLE choice (
   FOREIGN KEY (dive, version) REFERENCES decision (dive, version));
 CREATE TABLE receipt (
   dive varchar(40) NOT NULL REFERENCES dive, actor text NOT NULL,
-  key varchar(80) NOT NULL, meaning text NOT NULL, response jsonb NOT NULL,
+  key varchar(80) NOT NULL, meaning text NOT NULL, response json NOT NULL,
   PRIMARY KEY (dive, actor, key));
 CREATE TABLE correction (
   revision char(64) NOT NULL REFERENCES atlas, seq integer NOT NULL CHECK (seq > 0),

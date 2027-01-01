@@ -1,0 +1,54 @@
+{
+  "title": "Generated atlas 7",
+  "weights": [
+    2,
+    2
+  ],
+  "sendAfter": 1,
+  "worlds": [
+    {
+      "id": "A",
+      "place": "Seed 7 street 1",
+      "iris": "00",
+      "echo": "11",
+      "link": "clear",
+      "tiles": [
+        "+++-",
+        "-++-"
+      ]
+    },
+    {
+      "id": "B",
+      "place": "Seed 7 street 2",
+      "iris": "00",
+      "echo": "11",
+      "link": "clear",
+      "tiles": [
+        "+X+X",
+        "++++"
+      ]
+    },
+    {
+      "id": "C",
+      "place": "Seed 7 street 3",
+      "iris": "01",
+      "echo": "01",
+      "link": "lost",
+      "tiles": [
+        "--X-",
+        "X-++"
+      ]
+    },
+    {
+      "id": "D",
+      "place": "Seed 7 street 4",
+      "iris": "00",
+      "echo": "00",
+      "link": "clear",
+      "tiles": [
+        "+++X",
+        "--++"
+      ]
+    }
+  ]
+}

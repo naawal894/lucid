@@ -32,8 +32,8 @@
        "beat": 3,
        "bit": 1
       },
-      "invoked": 18496.6893,
-      "completed": 18506.8034,
+      "invoked": 24414.409,
+      "completed": 24426.1767,
       "response": {
        "status": 200,
        "body": {
@@ -58,8 +58,8 @@
        "beat": 3,
        "bit": 0
       },
-      "invoked": 18496.9448,
-      "completed": 18509.5242,
+      "invoked": 24414.6873,
+      "completed": 24429.7482,
       "response": {
        "status": 200,
        "body": {
@@ -84,8 +84,8 @@
        "beat": 3,
        "bit": 0
       },
-      "invoked": 18497.1492,
-      "completed": 18511.5578,
+      "invoked": 24414.8704,
+      "completed": 24434.5282,
       "response": {
        "status": 409
       }
@@ -102,8 +102,8 @@
        "beat": 3,
        "bit": 1
       },
-      "invoked": 18497.291,
-      "completed": 18514.3806,
+      "invoked": 24415.0109,
+      "completed": 24439.0033,
       "response": {
        "status": 200,
        "body": {
@@ -128,8 +128,8 @@
        "beat": 2,
        "bit": 1
       },
-      "invoked": 18497.4275,
-      "completed": 18519.2743,
+      "invoked": 24415.1973,
+      "completed": 24436.7479,
       "response": {
        "status": 409
       }
@@ -144,8 +144,8 @@
        "action": "publish",
        "version": 7
       },
-      "invoked": 18497.564,
-      "completed": 18529.9063,
+      "invoked": 24415.334,
+      "completed": 24450.6419,
       "response": {
        "status": 200,
        "body": {
@@ -191,62 +191,62 @@
     {
      "version": 1,
      "actor": "keeper",
-     "key": "b7a0332c-b74a-44eb-83dc-1b661846a1cb",
+     "key": "3ed9625a-aba6-4648-869d-531303c47832",
      "command": {
       "world": "D",
       "action": "open",
       "channel": "iris",
       "version": 0
      },
-     "at": "2027-01-01T10:24:22.475Z"
+     "at": "2027-01-01T10:31:17.993Z"
     },
     {
      "version": 2,
      "actor": "iris",
-     "key": "dc629414-d763-426a-90b9-9ffd647a8d7c",
+     "key": "0abeaefa-8b36-4d44-b154-69fb56c01890",
      "command": {
       "bit": 0,
       "beat": 1,
       "seat": "iris",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.482Z"
+     "at": "2027-01-01T10:31:18.001Z"
     },
     {
      "version": 3,
      "actor": "echo",
-     "key": "d25aeec5-360f-4994-a834-2135349b2a33",
+     "key": "cf7a261a-81fd-4fab-aa25-d259801c4d9c",
      "command": {
       "bit": 0,
       "beat": 1,
       "seat": "echo",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.485Z"
+     "at": "2027-01-01T10:31:18.004Z"
     },
     {
      "version": 4,
      "actor": "iris",
-     "key": "380e44f3-d264-431e-b6c1-905fc67cb8d0",
+     "key": "b0346d2d-11bd-4df7-b208-68e9a96bd5cc",
      "command": {
       "bit": 0,
       "beat": 2,
       "seat": "iris",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.491Z"
+     "at": "2027-01-01T10:31:18.012Z"
     },
     {
      "version": 5,
      "actor": "echo",
-     "key": "6e4717ae-415b-48fb-b888-063e215043e8",
+     "key": "c233a0d0-62ee-47c3-a4ac-9563317211e0",
      "command": {
       "bit": 0,
       "beat": 2,
       "seat": "echo",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.494Z"
+     "at": "2027-01-01T10:31:18.015Z"
     },
     {
      "version": 6,
@@ -258,7 +258,7 @@
       "seat": "iris",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.505Z"
+     "at": "2027-01-01T10:31:18.026Z"
     },
     {
      "version": 7,
@@ -270,7 +270,7 @@
       "seat": "echo",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.507Z"
+     "at": "2027-01-01T10:31:18.030Z"
     },
     {
      "version": 8,
@@ -280,7 +280,7 @@
       "action": "publish",
       "version": 7
      },
-     "at": "2027-01-01T10:24:22.524Z"
+     "at": "2027-01-01T10:31:18.046Z"
     }
    ]
   },
@@ -316,8 +316,8 @@
        "beat": 3,
        "bit": 1
       },
-      "invoked": 18571.3074,
-      "completed": 18579.2953,
+      "invoked": 24499.4405,
+      "completed": 24507.8848,
       "response": {
        "status": 200,
        "body": {
@@ -342,8 +342,8 @@
        "beat": 3,
        "bit": 0
       },
-      "invoked": 18571.6458,
-      "completed": 18582.2698,
+      "invoked": 24499.7205,
+      "completed": 24514.143,
       "response": {
        "status": 200,
        "body": {
@@ -368,8 +368,8 @@
        "beat": 3,
        "bit": 0
       },
-      "invoked": 18571.8039,
-      "completed": 18584.4997,
+      "invoked": 24499.8957,
+      "completed": 24519.7891,
       "response": {
        "status": 409
       }
@@ -386,8 +386,8 @@
        "beat": 3,
        "bit": 1
       },
-      "invoked": 18571.9471,
-      "completed": 18590.0731,
+      "invoked": 24500.0415,
+      "completed": 24521.6273,
       "response": {
        "status": 200,
        "body": {
@@ -412,8 +412,8 @@
        "beat": 2,
        "bit": 1
       },
-      "invoked": 18572.0815,
-      "completed": 18585.6688,
+      "invoked": 24500.178,
+      "completed": 24510.3409,
       "response": {
        "status": 409
       }
@@ -428,8 +428,8 @@
        "action": "publish",
        "version": 7
       },
-      "invoked": 18572.212,
-      "completed": 18589.5223,
+      "invoked": 24500.3141,
+      "completed": 24518.2058,
       "response": {
        "status": 200,
        "body": {
@@ -475,62 +475,62 @@
     {
      "version": 1,
      "actor": "keeper",
-     "key": "ee7e4438-678c-4cc1-85ab-b7a27f81034d",
+     "key": "28abd225-ca11-408b-8425-54077cd424d6",
      "command": {
       "world": "D",
       "action": "open",
       "channel": "iris",
       "version": 0
      },
-     "at": "2027-01-01T10:24:22.546Z"
+     "at": "2027-01-01T10:31:18.069Z"
     },
     {
      "version": 2,
      "actor": "iris",
-     "key": "5bf8cc18-21d7-4359-a276-58577306b274",
+     "key": "fb1b8931-3bc0-43fd-8dd3-c52cb2a234e3",
      "command": {
       "bit": 0,
       "beat": 1,
       "seat": "iris",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.554Z"
+     "at": "2027-01-01T10:31:18.083Z"
     },
     {
      "version": 3,
      "actor": "echo",
-     "key": "a88cb24b-2348-4720-b947-2f08e32ff8bb",
+     "key": "bf2251fb-5f64-474a-87b4-c14888e7b199",
      "command": {
       "bit": 0,
       "beat": 1,
       "seat": "echo",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.558Z"
+     "at": "2027-01-01T10:31:18.088Z"
     },
     {
      "version": 4,
-     "actor": "echo",
-     "key": "32ab68a4-88a5-4ad0-aa15-0bdc39a72f23",
-     "command": {
-      "bit": 0,
-      "beat": 2,
-      "seat": "echo",
-      "action": "choose"
-     },
-     "at": "2027-01-01T10:24:22.565Z"
-    },
-    {
-     "version": 5,
      "actor": "iris",
-     "key": "cf4de541-afc7-441e-a3f3-e70d6284ff9f",
+     "key": "0715dcef-5be8-4634-91bd-72e4cab23c98",
      "command": {
       "bit": 0,
       "beat": 2,
       "seat": "iris",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.568Z"
+     "at": "2027-01-01T10:31:18.097Z"
+    },
+    {
+     "version": 5,
+     "actor": "echo",
+     "key": "ff50d2df-7a72-4211-ab40-7c8624bb8ead",
+     "command": {
+      "bit": 0,
+      "beat": 2,
+      "seat": "echo",
+      "action": "choose"
+     },
+     "at": "2027-01-01T10:31:18.100Z"
     },
     {
      "version": 6,
@@ -542,7 +542,7 @@
       "seat": "iris",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.577Z"
+     "at": "2027-01-01T10:31:18.108Z"
     },
     {
      "version": 7,
@@ -554,7 +554,7 @@
       "seat": "echo",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.580Z"
+     "at": "2027-01-01T10:31:18.113Z"
     },
     {
      "version": 8,
@@ -564,7 +564,7 @@
       "action": "publish",
       "version": 7
      },
-     "at": "2027-01-01T10:24:22.587Z"
+     "at": "2027-01-01T10:31:18.118Z"
     }
    ]
   },
@@ -600,8 +600,8 @@
        "beat": 3,
        "bit": 1
       },
-      "invoked": 18621.7187,
-      "completed": 18632.8887,
+      "invoked": 24562.7348,
+      "completed": 24572.5409,
       "response": {
        "status": 200,
        "body": {
@@ -626,8 +626,8 @@
        "beat": 3,
        "bit": 0
       },
-      "invoked": 18622.0515,
-      "completed": 18630.3566,
+      "invoked": 24563.0432,
+      "completed": 24582.0999,
       "response": {
        "status": 200,
        "body": {
@@ -652,8 +652,8 @@
        "beat": 3,
        "bit": 0
       },
-      "invoked": 18622.3261,
-      "completed": 18637.1796,
+      "invoked": 24563.2532,
+      "completed": 24584.5264,
       "response": {
        "status": 409
       }
@@ -670,8 +670,8 @@
        "beat": 3,
        "bit": 1
       },
-      "invoked": 18622.5322,
-      "completed": 18641.5992,
+      "invoked": 24563.4009,
+      "completed": 24586.3602,
       "response": {
        "status": 200,
        "body": {
@@ -696,8 +696,8 @@
        "beat": 2,
        "bit": 1
       },
-      "invoked": 18622.6744,
-      "completed": 18635.4004,
+      "invoked": 24563.5355,
+      "completed": 24575.7589,
       "response": {
        "status": 409
       }
@@ -712,22 +712,16 @@
        "action": "publish",
        "version": 7
       },
-      "invoked": 18622.8249,
-      "completed": 18640.7309,
+      "invoked": 24563.6873,
+      "completed": 24579.0423,
       "response": {
-       "status": 200,
-       "body": {
-        "dive": "race-12",
-        "action": "publish",
-        "version": 8,
-        "phase": "Published"
-       }
+       "status": 409
       }
      }
     ],
     "final": {
-     "version": 8,
-     "phase": "Published",
+     "version": 7,
+     "phase": "Awake",
      "trace": [
       [
        0,
@@ -748,88 +742,76 @@
     "linearizable": true,
     "legalOrder": [
      "iris-last",
-     "echo-last",
      "iris-other",
      "iris-retry",
      "stale",
-     "publish"
+     "publish",
+     "echo-last"
     ]
    },
    "journal": [
     {
      "version": 1,
      "actor": "keeper",
-     "key": "3df9e67c-02e4-4c6a-aad3-5eab7a130b4d",
+     "key": "db88e17b-1d03-4e86-a606-9b3e1ab5019c",
      "command": {
       "world": "D",
       "action": "open",
       "channel": "iris",
       "version": 0
      },
-     "at": "2027-01-01T10:24:22.600Z"
+     "at": "2027-01-01T10:31:18.137Z"
     },
     {
      "version": 2,
      "actor": "iris",
-     "key": "3240f7dd-5e7f-4f01-b475-7e7036464888",
+     "key": "e98f3909-806e-455b-a2f5-f9f30589da21",
      "command": {
       "bit": 0,
       "beat": 1,
       "seat": "iris",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.607Z"
+     "at": "2027-01-01T10:31:18.145Z"
     },
     {
      "version": 3,
      "actor": "echo",
-     "key": "25c6c557-b87a-4f16-a081-a930e0261895",
+     "key": "f954a1f4-2b00-4d66-b340-3a05321217c2",
      "command": {
       "bit": 0,
       "beat": 1,
       "seat": "echo",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.610Z"
+     "at": "2027-01-01T10:31:18.149Z"
     },
     {
      "version": 4,
      "actor": "iris",
-     "key": "f04c7a0b-6223-4b0d-a90b-9ba5cba59f3a",
+     "key": "8b6a34ce-fa1d-4e4c-80f0-5b4ed68cba8b",
      "command": {
       "bit": 0,
       "beat": 2,
       "seat": "iris",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.616Z"
+     "at": "2027-01-01T10:31:18.158Z"
     },
     {
      "version": 5,
      "actor": "echo",
-     "key": "43301342-a352-42e5-a5c5-268fcd85df4c",
+     "key": "049128e1-2946-473f-8651-65ca1f79644d",
      "command": {
       "bit": 0,
       "beat": 2,
       "seat": "echo",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.619Z"
+     "at": "2027-01-01T10:31:18.162Z"
     },
     {
      "version": 6,
-     "actor": "echo",
-     "key": "echo-last",
-     "command": {
-      "bit": 0,
-      "beat": 3,
-      "seat": "echo",
-      "action": "choose"
-     },
-     "at": "2027-01-01T10:24:22.628Z"
-    },
-    {
-     "version": 7,
      "actor": "iris",
      "key": "iris-last",
      "command": {
@@ -838,17 +820,19 @@
       "seat": "iris",
       "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.631Z"
+     "at": "2027-01-01T10:31:18.172Z"
     },
     {
-     "version": 8,
-     "actor": "keeper",
-     "key": "publish",
+     "version": 7,
+     "actor": "echo",
+     "key": "echo-last",
      "command": {
-      "action": "publish",
-      "version": 7
+      "bit": 0,
+      "beat": 3,
+      "seat": "echo",
+      "action": "choose"
      },
-     "at": "2027-01-01T10:24:22.638Z"
+     "at": "2027-01-01T10:31:18.182Z"
     }
    ]
   }

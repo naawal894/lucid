@@ -2,15 +2,15 @@
  "crashes": [
   {
    "point": "consumer-after-commit",
-   "worker": "loom-2",
-   "oldPid": 18368,
-   "newPid": 20088
+   "worker": "loom-1",
+   "oldPid": 21228,
+   "newPid": 15312
   },
   {
    "point": "relay-after-send",
    "worker": "loom-2",
-   "oldPid": 20088,
-   "newPid": 16328
+   "oldPid": 16308,
+   "newPid": 20208
   }
  ],
  "rows": [

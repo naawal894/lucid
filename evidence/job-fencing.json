@@ -4,14 +4,14 @@
  "currentToken": 2,
  "currentAccepted": true,
  "final": {
-  "id": "df99b8e2-186e-41fc-b1e5-8264238d487e",
+  "id": "1d656eab-d83e-4b27-a81c-fec32e573843",
   "revision": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
   "channel": "iris",
   "search_order": "first-beat shards by canonical table/1",
   "status": "done",
   "fence": 3,
-  "holder": "loom-1",
-  "lease_until": "2027-01-01T10:24:52.610Z",
+  "holder": "loom-2",
+  "lease_until": "2027-01-01T10:31:49.816Z",
   "result": {
    "table": {
     "echo/0//_": 0,

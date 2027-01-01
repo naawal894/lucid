@@ -1,0 +1,150 @@
+{
+  "format": "lucid-certificate/1",
+  "revision": "da471f0397b9ed6038a913552aeb01d2393c4499fae4a00a8140ca601bc2dcac",
+  "title": "The Rooms Below the Tide",
+  "mode": "iris",
+  "underwater": false,
+  "weights": [
+    2,
+    5,
+    3
+  ],
+  "cases": [
+    {
+      "id": "K",
+      "world": "K",
+      "link": "clear"
+    },
+    {
+      "id": "L",
+      "world": "L",
+      "link": "lost"
+    },
+    {
+      "id": "M",
+      "world": "M",
+      "link": "clear"
+    },
+    {
+      "id": "N",
+      "world": "N",
+      "link": "clear"
+    },
+    {
+      "id": "P",
+      "world": "P",
+      "link": "lost"
+    },
+    {
+      "id": "Q",
+      "world": "Q",
+      "link": "clear"
+    },
+    {
+      "id": "R",
+      "world": "R",
+      "link": "lost"
+    }
+  ],
+  "entries": [
+    {
+      "tickets": 1,
+      "probability": "1/2",
+      "scores": [
+        10,
+        7,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "table": {
+        "iris/0//_": 0,
+        "echo/1//_": 0,
+        "echo/0//_": 0,
+        "iris/1//_": 0,
+        "iris/00/0/_": 1,
+        "echo/10/0/0": 0,
+        "echo/01/0/?": 1,
+        "iris/11/0/_": 0,
+        "echo/01/0/0": 0,
+        "iris/10/0/_": 0,
+        "echo/00/0/?": 0,
+        "echo/00/0/0": 0,
+        "iris/001/01/_": 0,
+        "echo/101/00/0": 1,
+        "echo/010/01/?": 0,
+        "iris/110/00/_": 0,
+        "echo/010/00/0": 0,
+        "iris/101/00/_": 1,
+        "echo/001/00/?": 0,
+        "echo/001/00/0": 0
+      }
+    },
+    {
+      "tickets": 1,
+      "probability": "1/2",
+      "scores": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        7
+      ],
+      "table": {
+        "iris/0//_": 0,
+        "echo/1//_": 0,
+        "echo/0//_": 0,
+        "iris/1//_": 0,
+        "iris/00/0/_": 1,
+        "echo/10/0/0": 0,
+        "echo/01/0/?": 1,
+        "iris/11/0/_": 0,
+        "echo/01/0/0": 0,
+        "iris/10/0/_": 0,
+        "echo/00/0/?": 0,
+        "echo/00/0/0": 0,
+        "iris/001/01/_": 0,
+        "echo/101/00/0": 1,
+        "echo/010/01/?": 1,
+        "iris/110/00/_": 0,
+        "echo/010/00/0": 0,
+        "iris/101/00/_": 1,
+        "echo/001/00/?": 0,
+        "echo/001/00/0": 0
+      }
+    }
+  ],
+  "totalTickets": 2,
+  "expected": {
+    "K": "10",
+    "L": "17/2",
+    "M": "10",
+    "N": "10",
+    "P": "10",
+    "Q": "10",
+    "R": "17/2"
+  },
+  "value": "17/2",
+  "worldDistribution": {
+    "K": "0",
+    "L": "1/2",
+    "M": "0",
+    "N": "0",
+    "P": "0",
+    "Q": "0",
+    "R": "1/2"
+  },
+  "upperBound": "17/2",
+  "tight": [
+    "L",
+    "R"
+  ],
+  "coverage": {
+    "safeVectors": 364,
+    "method": "layered exact search; the checker repeats an independent search"
+  }
+}

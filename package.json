@@ -6,19 +6,22 @@
     "build": "tsc && vite build web --outDir ../public --emptyOutDir",
     "start": "node dist/main.js",
     "test": "node --test tests/*.test.cjs",
-    "smoke": "node scripts/rehearsal.cjs",
-    "load": "node scripts/load.cjs",
-    "field": "node scripts/field.cjs",
-    "replay": "node scripts/replay.cjs",
-    "check": "prettier --check src web scripts tests && tsc --noEmit"
+    "check": "prettier --check src web scripts tests checker && tsc --noEmit",
+    "local": "node scripts/stack.cjs",
+    "workload": "node scripts/workload.cjs",
+    "reconcile": "node dist/reconcile.js",
+    "format": "prettier --write src web scripts tests checker"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.16",
     "@nestjs/core": "^11.2.16",
     "@nestjs/platform-express": "^11.2.16",
+    "@opentelemetry/api": "~1.9.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.200.0",
+    "@opentelemetry/resources": "^2.0.0",
+    "@opentelemetry/sdk-trace-node": "^2.0.0",
     "@reduxjs/toolkit": "^2.17.0",
     "bcryptjs": "^3.0.3",
-    "bootstrap": "^5.3.9",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "express": "^5.3.0",
@@ -32,14 +35,17 @@
     "redis": "^5.12.5",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
-    "sql.js": "^1.17.0",
     "typeorm": "^0.3.31"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "embedded-postgres": "^17.12.0-beta.19",
+    "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
+    "redis-memory-server": "^0.18.2",
     "typescript": "^5.9.3",
     "vite": "^7.3.8"
   }

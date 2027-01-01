@@ -1,0 +1,209 @@
+{
+  "format": "lucid-certificate/1",
+  "revision": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+  "title": "Lantern Canal",
+  "mode": "iris",
+  "underwater": true,
+  "weights": [
+    1,
+    2,
+    6
+  ],
+  "cases": [
+    {
+      "id": "A",
+      "world": "A",
+      "link": "clear"
+    },
+    {
+      "id": "A~lost",
+      "world": "A",
+      "link": "lost"
+    },
+    {
+      "id": "B",
+      "world": "B",
+      "link": "clear"
+    },
+    {
+      "id": "B~lost",
+      "world": "B",
+      "link": "lost"
+    },
+    {
+      "id": "C",
+      "world": "C",
+      "link": "clear"
+    },
+    {
+      "id": "C~lost",
+      "world": "C",
+      "link": "lost"
+    },
+    {
+      "id": "D",
+      "world": "D",
+      "link": "clear"
+    },
+    {
+      "id": "D~lost",
+      "world": "D",
+      "link": "lost"
+    }
+  ],
+  "entries": [
+    {
+      "tickets": 1,
+      "probability": "1/4",
+      "scores": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        3
+      ],
+      "table": {
+        "iris/0//_": 0,
+        "echo/0//_": 0,
+        "iris/00/0/_": 0,
+        "echo/00/0/_": 1,
+        "echo/01/0/_": 1,
+        "iris/01/0/_": 1,
+        "iris/000/00/_": 0,
+        "echo/000/01/0": 0,
+        "echo/000/01/?": 0,
+        "echo/011/01/0": 0,
+        "echo/011/01/?": 0,
+        "iris/011/01/_": 0,
+        "echo/000/01/1": 0,
+        "echo/011/01/1": 1
+      }
+    },
+    {
+      "tickets": 1,
+      "probability": "1/4",
+      "scores": [
+        9,
+        9,
+        9,
+        3,
+        9,
+        9,
+        9,
+        9
+      ],
+      "table": {
+        "iris/0//_": 0,
+        "echo/0//_": 0,
+        "iris/00/0/_": 0,
+        "echo/00/0/_": 1,
+        "echo/01/0/_": 1,
+        "iris/01/0/_": 1,
+        "iris/000/00/_": 0,
+        "echo/000/01/0": 0,
+        "echo/000/01/?": 0,
+        "echo/011/01/0": 0,
+        "echo/011/01/?": 1,
+        "iris/011/01/_": 0,
+        "echo/000/01/1": 0,
+        "echo/011/01/1": 1
+      }
+    },
+    {
+      "tickets": 1,
+      "probability": "1/4",
+      "scores": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        3,
+        9,
+        9
+      ],
+      "table": {
+        "iris/0//_": 0,
+        "echo/0//_": 0,
+        "iris/00/0/_": 0,
+        "echo/00/0/_": 1,
+        "echo/01/0/_": 1,
+        "iris/01/0/_": 1,
+        "iris/000/00/_": 0,
+        "echo/000/01/0": 0,
+        "echo/000/01/?": 0,
+        "echo/011/01/0": 0,
+        "echo/011/01/?": 0,
+        "iris/011/01/_": 1,
+        "echo/000/01/1": 1,
+        "echo/011/01/1": 0
+      }
+    },
+    {
+      "tickets": 1,
+      "probability": "1/4",
+      "scores": [
+        9,
+        3,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "table": {
+        "iris/0//_": 0,
+        "echo/0//_": 0,
+        "iris/00/0/_": 1,
+        "echo/00/0/_": 1,
+        "echo/01/0/_": 1,
+        "iris/01/0/_": 0,
+        "iris/000/01/_": 1,
+        "echo/000/01/1": 1,
+        "echo/000/01/?": 0,
+        "echo/011/01/1": 1,
+        "echo/011/01/?": 1,
+        "iris/011/00/_": 0,
+        "echo/000/01/0": 0,
+        "echo/011/01/0": 1
+      }
+    }
+  ],
+  "totalTickets": 4,
+  "expected": {
+    "A": "9",
+    "A~lost": "15/2",
+    "B": "9",
+    "B~lost": "15/2",
+    "C": "9",
+    "C~lost": "15/2",
+    "D": "9",
+    "D~lost": "15/2"
+  },
+  "value": "15/2",
+  "worldDistribution": {
+    "A": "0",
+    "A~lost": "1/4",
+    "B": "0",
+    "B~lost": "1/4",
+    "C": "0",
+    "C~lost": "1/4",
+    "D": "0",
+    "D~lost": "1/4"
+  },
+  "upperBound": "15/2",
+  "tight": [
+    "A~lost",
+    "B~lost",
+    "C~lost",
+    "D~lost"
+  ],
+  "coverage": {
+    "safeVectors": 280,
+    "method": "layered exact search; the checker repeats an independent search"
+  }
+}

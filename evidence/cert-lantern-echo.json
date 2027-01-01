@@ -1,0 +1,85 @@
+{
+  "format": "lucid-certificate/1",
+  "revision": "c9a541c64a400267e9dfc2290ad5c1dd385c6e319ec94e8d6f13fa20d39288ed",
+  "title": "Lantern Canal",
+  "mode": "echo",
+  "underwater": false,
+  "weights": [
+    1,
+    2,
+    6
+  ],
+  "cases": [
+    {
+      "id": "A",
+      "world": "A",
+      "link": "clear"
+    },
+    {
+      "id": "B",
+      "world": "B",
+      "link": "clear"
+    },
+    {
+      "id": "C",
+      "world": "C",
+      "link": "clear"
+    },
+    {
+      "id": "D",
+      "world": "D",
+      "link": "clear"
+    }
+  ],
+  "entries": [
+    {
+      "tickets": 1,
+      "probability": "1",
+      "scores": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "table": {
+        "iris/0//_": 0,
+        "echo/0//_": 0,
+        "iris/00/0/_": 0,
+        "echo/00/0/_": 0,
+        "echo/01/0/_": 1,
+        "iris/01/0/_": 0,
+        "iris/000/00/0": 0,
+        "echo/000/00/_": 0,
+        "iris/000/00/1": 0,
+        "echo/011/01/_": 0,
+        "iris/011/00/0": 0,
+        "iris/011/00/1": 1
+      }
+    }
+  ],
+  "totalTickets": 1,
+  "expected": {
+    "A": "9",
+    "B": "9",
+    "C": "9",
+    "D": "9"
+  },
+  "value": "9",
+  "worldDistribution": {
+    "A": "1",
+    "B": "0",
+    "C": "0",
+    "D": "0"
+  },
+  "upperBound": "9",
+  "tight": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "coverage": {
+    "safeVectors": 60,
+    "method": "layered exact search; the checker repeats an independent search"
+  }
+}
